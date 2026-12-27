@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
-message: "Please cite the paper using the preferred citation when using these generators."
+message: "Please use the preferred citation for the joint-threshold manuscript. The top-level DOI identifies the original deposit."
 type: software
-title: "Explicit Polylogarithmic-Seed Pseudorandom Generators for Real Polynomial Phases and Unrestricted Polynomial Threshold Functions on the Boolean Cube"
+title: "Explicit Polylogarithmic-Seed Pseudorandom Generators for Joint Laws of Unrestricted Polynomial Thresholds and for Real Polynomial Phases on the Boolean Cube"
 authors:
   - family-names: "Peng"
     given-names: "Qian"
@@ -10,19 +10,22 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
-date-released: "2026-12-27"
+version: 2.0.0
+date-released: 2026-12-27
+doi: "10.5281/zenodo.25692291"
 repository-code: "https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs"
 keywords:
   - "pseudorandom generators"
   - "polynomial threshold functions"
+  - "joint distributions"
+  - "total variation distance"
   - "real polynomial phases"
   - "Boolean cube"
   - "derandomization"
   - "signed hashing"
 preferred-citation:
   type: unpublished
-  title: "Explicit Polylogarithmic-Seed Pseudorandom Generators for Real Polynomial Phases and Unrestricted Polynomial Threshold Functions on the Boolean Cube"
+  title: "Explicit Polylogarithmic-Seed Pseudorandom Generators for Joint Laws of Unrestricted Polynomial Thresholds and for Real Polynomial Phases on the Boolean Cube"
   authors:
     - family-names: "Peng"
       given-names: "Qian"

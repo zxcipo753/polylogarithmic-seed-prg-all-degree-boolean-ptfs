@@ -1,66 +1,78 @@
-# Explicit Polylogarithmic-Seed Pseudorandom Generators for Real Polynomial Phases and Unrestricted Polynomial Threshold Functions on the Boolean Cube
+# Explicit Polylogarithmic-Seed Pseudorandom Generators for Joint Laws of Unrestricted Polynomial Thresholds and for Real Polynomial Phases on the Boolean Cube
 
 Qian Peng and Peiwei Wu · December 27, 2026  
-Corresponding author: [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Python implementation](verify.py) · [Citation](CITATION.cff)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Reference evaluators and checks](verify.py) · [Citation](CITATION.cff)
 
-## Results
+The joint-threshold manuscript is staged as 2.0.0. The [original Zenodo deposit](https://doi.org/10.5281/zenodo.25692291) is the published 1.0.0 record. The DOI in the citation file identifies that deposit. No new version DOI is assigned here.
 
-Fix an integer $d\ge1$ and a tolerance $0<\varepsilon<1$. Set $h=\lceil\log_2 n\rceil$ for $n\ge2$ and $a=\lceil\log_2(1/\varepsilon)\rceil$. For $n=1$ the evaluators use one uniform bit and set $h=1$.
+## What the generators preserve
 
-| Test on the uniform Boolean cube, with $\deg P\le d$ | Seed length at most | Exact length in the paper |
-| --- | --- | --- |
-| Theorem 1, real polynomial phase $e^{iP}$ | $\min\{n,O_d(h^d(h+a))\}$ | Equation (8) with $p=a$ |
-| Theorem 2, unrestricted real polynomial threshold $\operatorname{sgn} P$ | $\min\{n,O_d(h+a^{d+1})\}$ | Equation (15) |
+Let $d\ge1$ be fixed, let $U_n$ be uniform on the sign cube, and put $h(k)=\lceil\log_2(k+1)\rceil$. Both algorithms use a uniform binary seed. Their input consists of integer parameters and the seed. They do not read polynomial coefficients, thresholds, or the event to be tested.
 
-Each generator uses a uniform binary seed and runs in polynomial time in $n+a$ for fixed $d$. The error in expectation is at most $2^{-a}$, in complex modulus for phases. Either convention at a threshold tie gives acceptance probability error at most $2^{-a-1}$. No polynomial, bound on its coefficients, or margin is supplied to the generator.
+**Joint thresholds, Theorem 1.** For $k$ arbitrary real polynomials of degree at most $d$, the vector of labels $S(x)=(\mathbf{1}[P_j(x)\ge0])_{j=1}^k$ has total variation error at most $2^{-a}$ under the generator compared with $S(U_n)$. This covers every Boolean function of the labels. In particular, the probability of any intersection changes by at most $2^{-a}$. To distinguish positive, negative and zero values, use the generator for $2k$ gates and read both $P_j$ and $-P_j$.
 
-The threshold bound is $O(h+a^3)$ for quadratics and $O(h+a^4)$ for cubics. The [earlier quadratic paper](https://doi.org/10.5281/zenodo.25690605) gives $O(h+a^{10})$ for quadratic thresholds. The additive logarithmic dimension cost here applies to thresholds. Achieving $O_d(h+a)$ for unrestricted thresholds in every fixed degree remains open.
+The seed length is at most $n$ and is
 
-## Running the checks
+$$
+O_d\big(\log(n+1)+k(a+h(k)+1)^{d+1}\big).
+$$
 
-Use Python 3.8 or later with assertions enabled. The program uses only the standard library and requires no external inputs.
+Equation (19) gives the exact size. The dimension term is additive for the whole tuple. The same signed hash is used for all gates, and the guarantee averages over the random hash and the bucket seed. The proof controls the effect of conditioning on a common decision tree before it applies the smooth comparison.
+
+**Real polynomial phases, Theorem 2.** The second generator approximates the complex expectation of $e^{iP}$ to absolute error $2^{-p}$ for every real polynomial $P$ of degree at most $d$ on $m$ signs. With $H=\lceil\log_2 m\rceil$, it uses at most $m$ bits and $O_d((p+H+1)(H+1)^d)$ bits. Equation (6) gives the recurrence. The proof uses two independent lower-degree masks. Proposition 11 shows how a shared mask can fail even when its two conditional marginals are uniform.
+
+For a requested error $0<\varepsilon<1$, choose $a$ or $p$ equal to $\lceil\log_2(1/\varepsilon)\rceil$ for the respective theorem.
+
+## Using the reference implementation
+
+Python 3.8 or later suffices. The program uses only the standard library. All parameters are positive integers. For a seed length $r$, the seed is an integer from $0$ through $2^r-1$, with leading zeros implicit. The first coordinate is the low bit of the returned integer. A zero bit represents $+1$ and a one bit represents $-1$.
+
+~~~python
+from verify import plan, generate, phase_length, generate_phase
+
+# A deterministic example of the packing convention.
+r = plan(3, 5, 2, 10)[0]
+assert r == 5
+x = generate(3, 5, 2, 10, 0b01001)
+assert [1 - 2*((x >> i) & 1) for i in range(5)] == [-1, 1, 1, -1, 1]
+
+# Separate lengths for the two guarantees on 32,768 signs.
+assert plan(1, 32768, 1, 1)[0] == 24576
+assert phase_length(1, 32768, 1) == 10240
+assert generate_phase(1, 32768, 1, 0) == 0
+~~~
+
+For joint thresholds, `plan(d, n, k, a)` returns the seed length, hash prefix length, bucket count, recursive length table and field dimensions. Pass the same parameters and the seed to `generate(d, n, k, a, seed)`. For phases, call `phase_length(d, m, p)` and `generate_phase(d, m, p, seed)`. The examples use fixed seeds to check reproducibility. The theorems concern uniform seeds.
+
+## Reproducing the checks
+
+Run from the directory containing these files with assertions enabled.
 
 ~~~sh
 OMP_NUM_THREADS=1 python3 -I -B verify.py
+shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
-The last line should be `PASS`. The checks include exact finite-field and rational computations, symbolic parameter inequalities, and numerical tests of complex matrices and Fourier inversion. Appendix B describes which parts use tolerances. The estimates for arbitrary polynomials, dimensions, and seed averages are proved analytically.
+The verifier checks exact finite cases using integers and rational arithmetic. It tests field arithmetic and seed mixing, all 64 conditional mask pairs of a small spectral example, strict integer margins, all 256 events on three labels at period nine, 48 decision-tree comparisons, adaptive overwrites, Gaussian pairings and the shared-mask example. The universal conclusions are analytic.
 
-## Evaluating a seed
+The full-precision uncapped linear evaluation produces 32,768 signs. The cubic recursion replay uses deliberately reduced precision for 3,981 calls to check the seed splits. The large examples below compute lengths at full precision with $k=3$ and $a=10$. They do not allocate the outputs.
 
-Run the following example in this directory. The seed is a nonnegative integer less than $2^r$. Seed position zero and output position zero are the least significant bits. The two convenience functions return tuples of signs. To get bits, use the packed output of the corresponding evaluator.
+| Degree | Input dimension | Seed bits |
+| ---: | ---: | ---: |
+| 3 | $2^{40}$ | 270,792,982,528 |
+| 4 | $2^{52}$ | 714,908,698,935,296 |
+| 6 | $2^{72}$ | 1,155,056,622,972,096,217,088 |
 
-~~~python
-from fractions import Fraction
-from verify import Phase, Threshold, generate, phase_generate, seed_length
+The explicit constants in the compression cutoff are large. No full-size compressed cubic output was generated. The checks do not establish optimal seed length.
 
-eps = Fraction(1, 4)
-assert generate(4, 3, eps, 5) == (1, -1, 1, -1)
-assert phase_generate(4, 3, eps, 5) == (1, -1, 1, -1)
-assert Threshold(4, 3, 2).bits(5) == 5
+## Building the manuscript
 
-n, d, a = 1 << 24, 3, 2
-phase = Phase(n, d, a)
-threshold = Threshold(n, d, a)
-assert phase.length == 3_384_976
-assert threshold.length == seed_length(n, d, eps) == 15_998_140
-assert threshold.inner.p == a + 8*d*24 == 578
-~~~
-
-Use an exact fraction for a decimal tolerance. For example, `Fraction('0.49999999999999999')` gives $a=2$, while the corresponding binary float rounds to $1/2$ and gives $a=1$. The constructors accept positive integer precision parameters directly.
-
-Small cubes use the identity whenever the seed length reaches the output length. The tests also compute prescribed compressed outputs in degrees 1, 2 and 3. At the actual signed-hash cutoff the program checks lengths only. The smallest such cutoff is $2^{10400}$, so the hash implementation is tested separately on smaller instances. Ordinary memory and recursion limits apply to the reference implementation.
-
-## Building and checking the files
-
-The bibliography is included in the source. With pdfLaTeX and the standard AMS, Latin Modern, geometry, microtype and hyperref packages installed, run the following from a clean copy.
+The bibliography is embedded in the source. To rebuild with Tectonic, run the following command after checking the supplied files.
 
 ~~~sh
-pdflatex -halt-on-error -interaction=nonstopmode main.tex
-pdflatex -halt-on-error -interaction=nonstopmode main.tex
-pdflatex -halt-on-error -interaction=nonstopmode main.tex
+tectonic main.tex
 ~~~
 
-To check the original files before rebuilding, run `shasum -a 256 -c SHA256SUMS.txt`. A local rebuild may change PDF metadata and the resulting checksum.
+The manifest covers all six other files, including `.zenodo.json`. A rebuild can change the PDF timestamp and its checksum.
