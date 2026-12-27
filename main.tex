@@ -1,0 +1,1314 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.05in,top=0.98in,bottom=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Explicit Polylogarithmic-Seed Pseudorandom Generators for Real Polynomial Phases and Unrestricted Polynomial Threshold Functions on the Boolean Cube},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Pseudorandomness for polynomials of every fixed degree}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\E}{\mathbb E}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\ind}{\mathbf{1}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1em}
+\title{\vspace{-2.4em}\Large\bfseries
+Explicit Polylogarithmic-Seed Pseudorandom Generators\\
+for Real Polynomial Phases and Unrestricted\\
+Polynomial Threshold Functions on the Boolean Cube}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.35em}
+\begin{abstract}
+For every fixed integer \(d\ge1\), we construct two explicit polynomial-time
+pseudorandom generators on \(\{0,1\}^n\). Write \(h=\lceil\log_2 n\rceil\)
+for \(n\ge2\) and \(a=\lceil\log_2(1/\varepsilon)\rceil\) for
+\(0<\varepsilon<1\). For real polynomials \(P\) of degree at most \(d\),
+the seed lengths for error at most \(\varepsilon\) in expectation are
+\[
+\begin{array}{ll}
+ e^{iP} & \min\{n,O_d(h^d(h+a))\},\\[2pt]
+ \sgn P & \min\{n,O_d(h+a^{d+1})\}.
+\end{array}
+\]
+The coefficients are unrestricted and the threshold guarantee includes
+ties. For phases, independent lower-degree masks preserve the row and
+column inner products needed to reuse a seed across two blocks. A spectral
+estimate controls the error of this reuse under both conditional laws.
+An exact Fourier expansion transfers the phase guarantee to thresholds.
+Signed hashing then reduces the dimension for thresholds at an additive
+cost of \(O_d(h)\) bits. In degree two the threshold bound becomes
+\(O(h+a^3)\). Achieving the optimal additive dependence \(O_d(h+a)\)
+for unrestricted thresholds of every fixed degree remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+How many uniform bits suffice to sample the Boolean cube if the observer
+can test the sign of any real polynomial of degree at most \(d\)?
+Even for a single test, the polynomial may vanish on a large fraction of
+the cube. An approximation that perturbs its values by a small amount
+can change all the labels on that set. We first construct a sampler for
+complex exponentials of polynomials. A finite representation of the
+\emph{labels} then lets us recover thresholds without a margin assumption.
+
+Let \(U_n\) be uniform on \(\{0,1\}^n\). Put
+\(h=\lceil\log_2 n\rceil\) for \(n\ge2\), with \(h=1\) at \(n=1\),
+where one uniform bit suffices. We use an integer \(a\ge1\), chosen as
+\(\lceil\log_2(1/\varepsilon)\rceil\) for error \(0<\varepsilon<1\).
+All polynomials have real coefficients. Write \(\sgn t=1\) for \(t\ge0\)
+and \(\sgn t=-1\) for \(t<0\).
+
+\begin{theorem}[Real polynomial phases]\label{th:phase}
+For each fixed integer \(d\ge1\) and every \(n,a\ge1\), there is an explicit
+map \(G_{\rm ph}:\{0,1\}^{r_{\rm ph}}\to\{0,1\}^n\) computable in time
+polynomial in \(n+a\). For \(X=G_{\rm ph}(U_{r_{\rm ph}})\),
+\[
+ \sup_{\deg P\le d}\big|\E e^{iP(X)}-\E e^{iP(U_n)}\big|\le 2^{-a},
+ \qquad r_{\rm ph}\le\min\{n,O_d(h^d(h+a))\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Unrestricted Boolean polynomial thresholds]\label{th:ptf}
+For each fixed integer \(d\ge1\) and every \(n,a\ge1\), there is an explicit
+map \(G_{\rm th}:\{0,1\}^{r_{\rm th}}\to\{0,1\}^n\) computable in time
+polynomial in \(n+a\). For \(X=G_{\rm th}(U_{r_{\rm th}})\),
+\[
+ \sup_{\deg P\le d}\big|\E\sgn P(X)-\E\sgn P(U_n)\big|\le2^{-a},
+ \qquad r_{\rm th}\le\min\{n,O_d(h+a^{d+1})\}.
+\]
+\end{theorem}
+
+Each map takes only \(n,d,a\) and the uniform binary seed. In particular
+it is independent of the polynomial and its coefficients. The affine map
+\(x\mapsto2x-1\) and its inverse preserve the degree bound, so both
+theorems hold equally on uniform signs. For either tie convention the
+acceptance probability error is at most \(2^{-a-1}\), since the indicator
+is half of one plus the sign, and the negative-tie sign equals
+\(-\sgn(-P)\).
+
+For cubics Theorem~\ref{th:ptf} gives \(O(h+a^4)\) bits. The additive
+dimension term here is specific to thresholds. At fixed accuracy the
+upper bound of Theorem~\ref{th:phase} grows as \(h^{d+1}\).
+Whether the full phase class admits a comparably efficient separation
+of dimension and accuracy remains a separate question.
+
+\subsection{Comparison with earlier constructions}
+\paragraph{Boolean thresholds.}
+Meka and Zuckerman~\cite{MZ} gave generators for low-degree thresholds,
+including the \(O(h+a^2)\) bound for halfspaces.
+Gopalan, Kane and Meka~\cite{GKM} achieved nearly logarithmic seed
+length for Fourier transforms of linear functions. Applying a linear
+generator to a list of monomials would require sampling their joint law.
+Already the features \(x_1,x_2,x_1x_2\) obey a deterministic constraint.
+For Bernoulli inputs, Kane~\cite[Section~8]{Kane} obtained
+\(O_d(\log n\,\varepsilon^{-O(1)})\) bits. Kabanets and Lu~\cite[Corollary~5]{KL}
+gave a Nisan--Wigderson generator for a single degree-\(d\) threshold
+with seed length \(\exp(O(\sqrt{d\log n}))\log^2(1/\varepsilon)\).
+At fixed \(d\) and \(\varepsilon=1/n\) their bound is subpolynomial
+in \(n\). Theorem~\ref{th:ptf} uses \(O_d((\log n)^{d+1})\) bits in this regime.
+
+\paragraph{Thresholds of conjunctions.}
+On bits, each squarefree monomial is an AND gate. Thus a degree-\(d\)
+threshold is a real threshold of conjunctions of total circuit size
+\(S=n^{O_d(1)}\) for \(n\ge2\). Servedio and Tan~\cite{ST} already
+give \(2^{O(\sqrt{\log S})}+\operatorname{polylog}(1/\varepsilon)\)
+bits for this class. Kumar~\cite[Theorem~30]{Kumar} gives
+\(2^{O(\sqrt{\log S})}+O(a^{2.01})\) even for a threshold over
+\(\mathrm{AC}^0\). The latter accuracy exponent is smaller than \(d+1\)
+for \(d\ge2\). The distinction is the dimension cost. With \(S\ge n\)
+the displayed size term allows growth faster than any power of \(\log n\).
+Even after reducing to \(\operatorname{poly}_d(1/\varepsilon)\) variables,
+this analysis would leave a term \(2^{O_d(\sqrt a)}\).
+
+\paragraph{Quadratic thresholds and signed hashing.}
+Kane and Rao~\cite[Theorem~1]{KR} reduced the dimension for Boolean
+quadratic thresholds by a random signed map, obtaining an additive
+\(O(\log n)\) cost and a subpolynomial term in \(1/\varepsilon\).
+Our earlier quadratic construction~\cite[Theorems~8 and~9]{PW}
+gave a generator for real quadratic phases and a threshold generator of
+length \(O(h+a^{10})\). Theorem~\ref{th:ptf} covers every fixed degree
+and improves the quadratic threshold bound to \(O(h+a^3)\).
+We retain recursive seed sharing, finite Fourier expansion and signed
+hashing. The spectral estimate below replaces the quadratic argument
+based on signed Poisson variables and covers of frequencies.
+We prove all three steps here for general \(d\).
+
+\paragraph{Other test classes.}
+For degree-\(d\) polynomials modulo \(m\) on bits,
+Lee, Lovett, Nareddy and Viola~\cite[Theorem~1.1]{LLNV} obtain seed
+length \(2^{O(dm^2)}\log(n/\varepsilon)\). The modulus arising in
+Section~\ref{sec:fourier} can grow with the input dimension. Uniform
+control over real coefficients avoids this cost. Generators for Gaussian
+thresholds~\cite{KaneG,OSTK,KM} compare to a different input law.
+Taking signs of Gaussian coordinates would introduce up to \(n\)
+thresholds inside the test.
+
+\subsection{Where the degree drops}
+Split the variables into two blocks. Every monomial meeting both blocks
+loses at least one degree when either block is fixed. Write \(K(x,y)\)
+for the exponential of \(i\) times the sum of these crossing monomials.
+The product of a column with the conjugate of another column is a phase
+of degree at most \(d-1\) in \(x\), and the same holds for rows in \(y\).
+
+This observation allows a recursive use of seed mixing in the spirit
+of Impagliazzo, Nisan and Wigderson~\cite{INW}. Give each block a
+correlated degree-\(d\) seed and a fresh, independent degree-\((d-1)\)
+mask. Conditional on both seeds, the two output laws preserve the inner
+products of columns and of rows up to a small error. The laws themselves
+can have very small supports. A singular value decomposition under the
+uniform laws separates a part that can be handled by seed mixing.
+Lemma~\ref{lem:transfer} shows that the remaining part still has small
+operator norm under \emph{both} conditional laws. Each increase in degree
+then costs one summation over the recursion levels.
+
+Sections~\ref{sec:transfer} and~\ref{sec:phase} prove
+Theorem~\ref{th:phase}. Section~\ref{sec:fourier} already gives a
+polylogarithmic threshold bound. To obtain Theorem~\ref{th:ptf},
+Sections~\ref{sec:hash}--\ref{sec:couple} reduce the dimension by
+signed hashing. Two difficulties arise. Several coordinates can use
+the same random bucket, and conditioning on an adaptive path can
+change the hash law. We control the first by Gaussian interpolation
+and the second by overwriting only the buckets queried on a fixed path.
+
+\section{A matrix estimate for dependent seeds}\label{sec:transfer}
+\paragraph{A cubic switch.}
+Consider the phase on bits
+\[
+ K((z,x),y)=
+ \exp\!\left(i\pi\Big(\sum_{\ell=1}^k z_\ell\Big)
+                        \sum_{j=1}^m x_jy_j\right).
+\]
+When the switch parity is odd, the rows run through all \(2^m\) Walsh
+characters of \(y\). When it is even, all rows equal one. Hence the
+uniform column inner product at \(y,y'\) equals
+\(\tfrac12+\tfrac12\ind_{\{y=y'\}}\). Only the constant direction has
+a large singular value. This example suggests controlling the operator
+on the other directions together. Appendix~\ref{app:cubic} quantifies
+the obstruction to representing this phase exactly by a shallow
+coordinate tree of quadratic phases.
+
+\subsection{Changing the two measures}
+On a finite probability space use \(\langle f,g\rangle=\E\overline f g\).
+For laws \(\mu,\nu\) on finite sets \(\mathcal X,\mathcal Y\), write
+\[
+ (K_{\mu,\nu}g)(x)=\E_{y\sim\nu}K(x,y)g(y),\qquad
+ \|K\|_{\mu,\nu}=\|K_{\mu,\nu}:L^2(\nu)\to L^2(\mu)\|_{\rm op}.
+\]
+Write \(U,V\) for the uniform laws and \(K_y=K(\cdot,y)\),
+\(K^x=K(x,\cdot)\). We use functions on the supports of the laws.
+In Euclidean coordinates the operator has entries
+\(\sqrt{\mu(x)}K(x,y)\sqrt{\nu(y)}\), with zero rows and columns omitted.
+
+\begin{lemma}[Transfer of a spectral residual]\label{lem:transfer}
+Suppose \(|K|\le1\) and
+\begin{equation}\label{eq:1}
+\begin{aligned}
+ |(\E_\mu-\E_U)\overline{K_y}K_{y'}|&\le\eta &&(y,y'\in\mathcal Y),\\
+ |(\E_\nu-\E_V)\overline{K^x}K^{x'}|&\le\eta &&(x,x'\in\mathcal X).
+\end{aligned}
+\end{equation}
+For \(0<t\le1\) let \(L\) consist of all modes with singular value at least
+\(t\) in the uniform singular value decomposition of \(K\), and put \(B=K-L\).
+Then
+\begin{equation}\label{eq:2}
+ \|B\|_{\mu,\nu}^2\le t^2+2\eta(1+1/t)^2.
+\end{equation}
+Moreover \(L(x,y)=\langle F(x),G(y)\rangle\) for vectors of squared norms
+at most \(1/t\) pointwise.
+\end{lemma}
+
+\begin{proof}
+Let \(N=|\mathcal X|\) and \(M=|\mathcal Y|\). The uniform operator has
+Euclidean matrix \(K/\sqrt{NM}\). Multiply its left and right unit singular
+vectors by \(\sqrt N\) and \(\sqrt M\), respectively, to obtain orthonormal
+systems in the probability inner products. Thus
+\[
+ K(x,y)=\sum_i s_i u_i(x)\overline{v_i(y)},\qquad I=\{i:s_i\ge t\},
+\]
+where the sum ranges over positive singular values. Parseval on each row
+and each column gives
+\begin{equation}\label{eq:3}
+\begin{aligned}
+ \sum_i s_i^2|u_i(x)|^2&=M^{-1}\sum_y|K(x,y)|^2\le1,\\
+ \sum_i s_i^2|v_i(y)|^2&=N^{-1}\sum_x|K(x,y)|^2\le1.
+\end{aligned}
+\end{equation}
+In particular \(\sum_i s_i^2=\E_{U,V}|K|^2\le1\) and \(|I|\le t^{-2}\).
+For \(i\in I\) take \(F_i(x)=\sqrt{s_i}\,\overline{u_i(x)}\) and
+\(G_i(y)=\sqrt{s_i}\,\overline{v_i(y)}\). These vectors factor \(L\)
+with conjugation in the first slot. Their squared norms are at most
+\(1/t\) by \(s_i\le s_i^2/t\) and \eqref{eq:3}.
+
+The hypotheses control the original columns and rows. To pass to the
+residual, set \(g_y(z)=\sum_{i\in I}\overline{v_i(y)}v_i(z)\).
+Orthogonality gives
+\[
+ L_y=\E_{z\sim V} K_z g_y(z),\qquad
+ \E_V|g_y|\le\|g_y\|_{2,V}
+ =\Big(\sum_{i\in I}|v_i(y)|^2\Big)^{1/2}\le1/t.
+\]
+In particular the factor multiplying \(K_z\) is \(g_y(z)\) itself.
+The corresponding column and row representations are
+\[
+\begin{aligned}
+ B_y&=\sum_z a_{y,z}K_z,&
+ a_{y,z}&=\ind_{\{z=y\}}-V(z)g_y(z),\\
+ B^x&=\sum_w c_{x,w}K^w,&
+ c_{x,w}&=\ind_{\{w=x\}}-U(w)\sum_{i\in I}u_i(x)\overline{u_i(w)}.
+\end{aligned}
+\]
+By the same estimate on the left singular vectors, each coefficient
+list has absolute sum at most \(D=1+1/t\). With
+\(\Delta_\mu=\E_\mu-\E_U\), this yields
+\[
+ \big|\Delta_\mu(\overline{B_y}B_{y'})\big|
+ =\left|\sum_{z,w}\overline{a_{y,z}}a_{y',w}
+           \Delta_\mu(\overline{K_z}K_w)\right|\le\eta D^2.
+\]
+The row estimate under \(\nu\) follows identically.
+
+For a unit vector \(g\in L^2(\nu)\), expand the squared output norms.
+The absolute sum of the coefficients of the column inner products is
+\((\E_\nu|g|)^2\le1\). Thus changing \(\mu\) to \(U\) costs at most
+\(\eta D^2\) on the squared norm scale, with the input law fixed.
+For the second change use the adjoint
+\((B_{U,\nu}^* f)(y)=\E_{x\sim U}\overline{B(x,y)}f(x)\).
+It has input law \(U\), and its column products are the row products
+above with reversed indices. Taking suprema at each step gives
+\[
+\begin{aligned}
+ \|B\|_{\mu,\nu}^2
+ &\le \|B\|_{U,\nu}^2+\eta D^2
+   = \|B_{U,\nu}^*\|_{\rm op}^2+\eta D^2\\
+ &\le \|B_{U,V}^*\|_{\rm op}^2+2\eta D^2
+ \le t^2+2\eta D^2 .
+\end{aligned}
+\]
+The last inequality uses the uniform cutoff. These comparisons require
+no division by a mass of either law.
+\end{proof}
+
+\subsection{Mixing the seeds}
+\begin{lemma}[One merge]\label{lem:merge}
+Take \(K,t\) as in Lemma~\ref{lem:transfer}. Let \(S\) be uniform on
+\(\{0,1\}^r\) and put \(T=S\oplus Z\), where \(Z\) is independent of \(S\)
+and \(|\E(-1)^{w\cdot Z}|\le\lambda\) for every nonzero binary vector \(w\).
+Specify a product sampling law \(\mu_s\otimes\nu_v\) for \(X,Y\)
+for \emph{every} seed pair \((s,v)\), including pairs of probability zero
+under \((S,T)\). Suppose \eqref{eq:1} holds for each pair.
+For \(|f|,|g|\le1\), replacing \(S,T\) by independent uniform seeds while
+keeping this sampling law changes the mean of \(f(X)K(X,Y)g(Y)\) by at most
+\begin{equation}\label{eq:4}
+ \lambda/t+2\sqrt{t^2+2\eta(1+1/t)^2}
+ \le7t\quad\text{if }\lambda\le t^2,\ \eta\le t^4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both seed marginals are uniform. For vector functions \(A,C\) on the seed
+cube and \(S'\) uniform and independent of \(S\), the difference
+\(\E\langle A(S),C(T)\rangle-\E\langle A(S),C(S')\rangle\) equals
+\[
+ \sum_{w\ne0}\E\chi_w(Z)\,
+      \langle\widehat A(w),\widehat C(w)\rangle,\qquad
+ \chi_w(s)=(-1)^{w\cdot s}.
+\]
+Indeed uniform \(S\) forces equal Walsh indices, and the zero term
+cancels. Cauchy--Schwarz and Parseval for uniform probability bound
+the absolute difference by
+\begin{equation}\label{eq:5}
+ \lambda\sqrt{\E\|A(S)\|^2\,\E\|C(T)\|^2}.
+\end{equation}
+For the large modes in Lemma~\ref{lem:transfer} take
+\[
+ A(s)=\E_{\mu_s}\overline f F,\qquad C(v)=\E_{\nu_v}gG.
+\]
+Their squared norms are at most \(1/t\) by Jensen. The product law makes
+their inner product exactly the conditional mean of \(f(X)L(X,Y)g(Y)\).
+This contributes at most \(\lambda/t\). For each seed pair the residual
+mean is \(\langle\overline f,B_{\mu_s,\nu_v}g\rangle_{\mu_s}\),
+whose modulus is bounded by the square root in \eqref{eq:4}.
+We pay this cost under each of the two seed laws. For \(\eta\le t^4\)
+the radicand is at most \(t^2[1+2(1+t)^2]\le9t^2\), proving the claim.
+\end{proof}
+
+\section{The phase generator}\label{sec:phase}
+At each merge the seed of one child will determine the seed of the other
+up to a short random perturbation. Equation \eqref{eq:5} asks only for small bias
+against nonconstant parities of this perturbation. We give the field
+representation to specify each bit of the construction.
+
+\subsection{A field construction for small bias}
+
+Let \(w(b)\) be the least number of the form \(2\cdot3^k\), \(k\ge0\), at least the
+positive integer \(b\), so \(w(b)\le 3b\). For \(m=2s=w(b)\) with \(s=3^k\) use the
+field
+\[
+ \mathbb F_2[z]/(z^{2s}+z^s+1),
+\]
+with increasing powers as bit coordinates, starting with the low bit. To see
+irreducibility, in the field obtained from any irreducible factor the residue of
+\(z\) has order \(3s\). Its \(3s\)-th power is one and its \(s\)-th power cannot be
+one. The order of \(2\) modulo \(3^{k+1}\) is \(2\cdot3^k\). Indeed it starts at
+two modulo three, and \(4^{3^j}-1\) has exactly \(j+1\) factors of three by cubing
+\(1+3^{j+1}b'\) with \(3\nmid b'\). Thus the order triples at every step, as the
+next order divides three times the old one and the old power no longer suffices. If
+the factor has degree \(l\), every nonzero element of its field has \((2^l-1)\)-st
+power one by permuting the nonzero elements under multiplication. Hence \(2s\mid
+l\), proving the claim. Multiplication and reduction of binary polynomials cost
+polynomial time in \(m\).
+
+Given \(1\le r\le2^h\) and an allowed field dimension \(m\ge 2b+h\), take two
+independent uniform field elements \(\alpha,\beta\) from \(2m\) bits. Use the first
+\(r\) bits in the concatenation
+\begin{equation}\label{eq:6}
+ Z=(\beta,\ \beta\alpha,\ \beta\alpha^2,\ \ldots).
+\end{equation}
+Every binary linear functional on the field is \(x\mapsto\pi_0(cx)\) for a unique
+\(c\), with \(\pi_0\) selecting the low bit. This follows from injectivity in \(c\)
+by invertibility of multiplication by a nonzero element, then counting. Thus a
+nonempty parity is the low bit of \(\beta p(\alpha)\) for a nonzero polynomial of
+degree at most \(\lceil r/m\rceil-1\), padding the last parity block by zeros.
+Unless \(p(\alpha)=0\) the bit is fair. Factoring out each distinct root gives the
+bound \(r2^{-m}\le2^{-2b}\) on the bias.
+
+\subsection{Recursion and exact seed lengths}
+For a phase call with integer \(p\ge1\) and target error \(2^{-p}\), set
+\begin{equation}\label{eq:7}
+\begin{aligned}
+ b_d&=p+h+3, & b_{q-1}&=4b_q+h+3 \quad(2\le q\le d),\\
+ m_q&=w(2b_q+h), & t_q&=2^{-b_q}\qquad (1\le q\le d).
+\end{aligned}
+\end{equation}
+These are global parameters throughout one call. Define bit generators \(D_{q,j}\)
+on \(2^j\) coordinates, \(0\le q\le d,\ 0\le j\le h\). \(D_{0,j}\) is the all-zero
+string with no seed. For \(q\ge1\), \(D_{q,0}\) outputs its one seed bit.
+Set \(r_{0,j}=0\) and \(r_{q,0}=1\) for \(q\ge1\). For \(q,j\ge1\) define
+\begin{equation}\label{eq:8}
+ r_{q,j}=\min\{2^j,\ r_{q,j-1}+2m_q+2r_{q-1,j-1}\},
+ \qquad R(n,d,p)=\min\{n,r_{d,h}\}.
+\end{equation}
+At either minimum in \eqref{eq:8}, use the identity whenever the length equals
+the output length, including equality of the two alternatives. If the
+mask child is capped, so \(r_{q-1,j-1}=2^{j-1}\), the parent is necessarily
+an identity as well. Otherwise, at a node whose length is strictly below
+\(2^j\), parse the seed from the low end in the following order.
+\begin{enumerate}
+\item Read \(S\) of length \(r_{q,j-1}\), then \(\alpha,\beta\) of length \(m_q\)
+each, then two disjoint strings \(A,C\) of length \(r_{q-1,j-1}\).
+\item Generate \(Z\) by \eqref{eq:6} of the same length as \(S\), put \(T=S\oplus Z\), and concatenate
+\begin{equation}\label{eq:9}
+ \big(D_{q,j-1}(S)\oplus D_{q-1,j-1}(A)\big)
+ \;\Vert\;
+ \big(D_{q,j-1}(T)\oplus D_{q-1,j-1}(C)\big).
+\end{equation}
+\end{enumerate}
+The left block comes first. At the outer minimum \(R\), if the recursion
+is used, retain the first \(n\) bits. The sign representation of a bit
+\(x\) is \(2x-1\).
+
+\subsection{Error and evaluation cost}
+\begin{proof}[Proof of Theorem~\ref{th:phase}]
+For each \(q\ge1\) the error of \(D_{q,j}\) on phases of degree at most
+\(q\) is at most
+\begin{equation}\label{eq:10}
+ E_{q,j}=7(2^j-1)t_q.
+\end{equation}
+Use induction on \(j\) simultaneously for all \(q\). The base and identity branches
+have zero error. Consider a polynomial of degree at most \(q\) at a nonidentity
+node of \eqref{eq:9}. Write its phase on the two bit blocks as \(f(x)K(x,y)g(y)\).
+Here \(K=e^{iP_\times}\), where \(P_\times\) is the sum of all monomials using both
+blocks, after multilinearization. The remaining terms, including the constant, are
+assigned to \(f,g\).
+
+\emph{First fix the two degree-\(q\) seeds.}
+The five blocks \(S,\alpha,\beta,A,C\) are mutually independent. For
+every \(s,v\), take the sampling kernel to be the product of the two laws
+\[
+ D_{q,j-1}(s)\oplus D_{q-1,j-1}(A),\qquad
+ D_{q,j-1}(v)\oplus D_{q-1,j-1}(C).
+\]
+Because \(T\) depends only on \(S,\alpha,\beta\), this is the conditional
+law given \(S=s,T=v\) whenever the pair has positive probability.
+Each bit flip is an affine substitution \(x_i\mapsto1-x_i\).
+In \(P_\times(x,y')-P_\times(x,y)\) a crossing term has the form
+\(c\,x_I(y'_J-y_J)\), where \(I,J\ne\varnothing\) and
+\(|I|+|J|\le q\). Thus every conjugate column product is a phase of
+degree at most \(q-1\) in \(x\), even after the flips. The same holds
+for row products in \(y\). If \(q=1\), the cross phase is constant
+and \(\eta=0\) works even for the point masses obtained from empty masks.
+For \(q\ge2\) the induction hypothesis gives \eqref{eq:1} with
+\[
+ \eta\le7(2^{j-1}-1)2^{-b_{q-1}}
+ =7(2^{j-1}-1)2^{-h-3}t_q^4\le t_q^4.
+\]
+Since \(1\le r_{q,j-1}\le2^h\), \eqref{eq:6} gives \(\lambda\le t_q^2\).
+Lemma~\ref{lem:merge} replaces the seed pair by independent uniform
+seeds at cost at most \(7t_q\).
+
+\emph{Now fix the mask seeds.}
+The comparison experiment is realized by four independent uniform
+strings \(S,S',A,C\). Fix \(A,C\) in this experiment. The two blocks
+are independent translates of degree-\(q\) children. For each fixed
+right block, replace the left by uniform bits. Then for each fixed
+left block do the same on the right. In each step the full exponent
+still has degree at most \(q\) in the variable block, and translation
+preserves the uniform law. This costs at most \(2E_{q,j-1}\). Freezing
+the masks before the first comparison would have removed the
+lower-degree randomness used in \eqref{eq:1}.
+
+We obtain \eqref{eq:10} from \(7t_q+2E_{q,j-1}=E_{q,j}\).
+At the root the test ignores the unused coordinates and
+\(7(2^h-1)2^{-b_d}<2^{-p}\).
+
+To bound the length, set \(M=\max_q m_q,\ H=1+2M\). Summing the recursion for fixed \(q\) gives
+\begin{equation}\label{eq:11}
+ r_{q,j}\le 1+2Mj+2\sum_{i=0}^{j-1}r_{q-1,i}
+ \le H\sum_{\ell=1}^{q}2^{\ell-1}\binom{j+1}{\ell}.
+\end{equation}
+Indeed \(1+2Mj\le H(j+1)\), and induction from \(r_{0,i}=0\) uses
+\(\sum_{i=0}^{j-1}\binom{i+1}{\ell}=\binom{j+1}{\ell+1}\) for \(\ell\ge1\).
+The degree recurrence gives
+\[
+ b_q=4^{d-q}p+(h+3)(4^{d-q+1}-1)/3,
+\]
+so \(M=O_d(h+p)\). At most \(1+4+\cdots+4^h=O(n^2)\) nodes are
+evaluated, each with polynomial cost in \(n+p\) for fixed \(d\).
+Taking \(p=a\) proves the claimed bound, including the identity cap.
+\end{proof}
+
+\section{From phases to thresholds, including ties}\label{sec:fourier}
+The sign of a real polynomial is discontinuous, so approximation by
+a smooth function of the original value would require control near zero.
+On a finite cube we can instead change the representing polynomial
+while keeping every label. We then expand the exact sign function on
+a finite cyclic group.
+
+\paragraph{An integer polynomial with the same labels.}
+
+Let \(D=\sum_{j=0}^{\min(n,d)}\binom nj\), and let \(m(x)\) list the squarefree
+monomials of degree at most \(d\) on bits, including one. For a polynomial on signs
+first substitute \(2x-1\). For a given threshold labeling \(f\), add a positive
+constant smaller than every nonzero absolute value of its polynomial, using one if
+there are no nonzero values. This preserves all labels and gives a strict margin.
+After scaling, the system
+\[
+   f(x)m(x)^\top v\ge1\quad\text{for all }x
+\]
+is feasible. The rows span since the evaluation matrix on supports of size at most
+\(d\), before row signs, is triangular with diagonal one when ordered by size.
+
+Starting with any feasible vector, if the tight rows have rank less than \(D\),
+move in a nonzero direction orthogonal to them. By spanning, one choice of sign
+decreases some slack. Stop at the smallest positive time at which a new row becomes
+tight. Such a row is independent of the old tight rows. Repeating gives a point
+specified by \(D\) independent tight rows. Multiply that solution by the absolute
+determinant of its defining system. Cramer's rule and the determinant expansion
+give integer coefficients bounded by \(D!\) in magnitude and unchanged signs. This
+argument is existential and also covers real coefficients with no prescribed
+encoding.
+
+\paragraph{A finite Fourier expansion.}
+Write \(Q\) for the resulting integer polynomial, \(W=DD!\) and \(N=2W+1\). The
+function \(s\) on the residues modulo \(N\) taking value one on \(0,\dots,W\) and
+minus one elsewhere gives \(s(Q(x))=f(x)\). With \(\widehat
+s(j)=N^{-1}\sum_{z=0}^{N-1}s(z)e^{-2\pi ijz/N}\), the geometric sum gives, for
+\(j\ne0\bmod N\),
+\[
+ |\widehat s(j)|\le \frac{2}{N|\sin(\pi j/N)|}
+ \le\frac1{\min(j,N-j)} .
+\]
+Here \(1\le j<N\) and the last bound uses the chord of sine on \([0,\pi/2]\). Therefore
+\begin{equation}\label{eq:12}
+ \sum_j|\widehat s(j)|\le 3+2\log W\le 2^{8dh}.
+\end{equation}
+Here and below unsubscripted logarithms are natural. The first inequality
+uses \(|\widehat s(0)|\le1\) and \(\sum_{j=1}^{W}1/j\le1+\log W\).
+For the second, encode subsets as sorted lists padded with zeros to get
+\(D\le(n+1)^d\le2^{2dh}\). Then \(\log W\le(D+1)\log D\), and for
+\(k=dh\ge1\) we have
+\(3+4k(2^{2k}+1)\le2^{4+3k}\le2^{8k}\) by \(k\le2^k\).
+
+Fourier inversion, by summing roots of unity, gives
+\[
+ f(x)=\sum_{j=0}^{N-1}\widehat s(j)\exp(2\pi i j Q(x)/N).
+\]
+Every summand apart from its coefficient is an admissible phase.
+Consequently the generator of Theorem~\ref{th:phase} with seed length
+\begin{equation}\label{eq:13}
+ R_0(n,d,a)=R(n,d,a+8dh)
+\end{equation}
+has sign error at most \(2^{8dh}2^{-(a+8dh)}=2^{-a}\). This alone
+gives a threshold seed of length \(O_d(h^d(h+a))\). The generator
+never computes \(Q\), \(N\), or the Fourier expansion.
+
+\paragraph{Several thresholds.}
+For a function of \(k\) such signs with values of modulus at most one, expanding
+the \(2^k\) products of sign indicators gives total phase weight at most
+\(2^{(8dh+1)k}\), since each indicator \((1\pm f)/2\) has absolute coefficient sum
+at most \(2^{8dh}\), and phases multiply by adding exponents.
+Theorem~\ref{th:phase} at \(p=a+(8dh+1)k\) therefore works for the joint test as
+well.
+
+\section{Signed hashing and regular restrictions}\label{sec:hash}
+The threshold generator \eqref{eq:13} already has the desired accuracy cost if
+\(h=O_d(a)\). For larger \(n\) we will first reduce to \(m\) variables
+with \(\log m=O_d(a)\). A random signed map performs the reduction.
+To analyze it we expose influential coordinates on a decision tree,
+compare smooth functions on the regular leaves, and then account for
+the dependence created by the exposed coordinates.
+
+Work on signs, reducing \(x_i^2=1\) to multilinearize each polynomial
+\emph{before} any evaluation at Gaussian inputs. Set
+\begin{equation}\label{eq:14}
+\begin{aligned}
+ u&=a+64d^2,& \delta&=2^{-8du},& \tau&=2^{-64du},\\
+ D_*&=2^{68du},& b&=160du,& m&=2^b,
+\end{aligned}
+\qquad C=2^{16}\delta^{-3}.
+\end{equation}
+The exact seed length in Theorem~\ref{th:ptf} is
+\begin{equation}\label{eq:15}
+ R_+(n,d,a)=
+ \begin{cases}
+ R_0(n,d,a),&n\le m,\\
+ \min\{n,(4d+2)w(h)+R_0(m,d,a+1)\},& n>m .
+ \end{cases}
+\end{equation}
+Use \eqref{eq:13} when \(n\le m\). For \(n>m\), use the identity if the minimum
+equals \(n\). Otherwise parse independent blocks in the order below.
+\begin{enumerate}
+\item In the field of dimension \(w(h)\) take two uniform elements
+\(\alpha,\beta\). For each coordinate indexed by \(i=0,\dots,n-1\) take the low
+\(b\) bits of \(\alpha i+\beta\) as its bucket \(H_i\) (indices are encoded in the
+field basis). Since \(h>b\), the buckets are uniform and pairwise independent.
+\item Draw \(4d\) uniform field coefficients of a polynomial of degree less than
+\(4d\), in increasing order. Evaluate at the same indices, take low bits, and
+convert to signs \(\sigma_i\). These signs are \(4d\)-wise uniform. Both
+independence statements follow from interpolation on distinct field points, since
+each desired value list extends to the appropriate polynomial by the Lagrange
+formula and a surjective linear map has equal fibers.
+\item Generate \(m\) signs \(Y\) by \eqref{eq:13} with accuracy parameter \(a+1\), and return
+\[
+ (L Y)_i=\sigma_iY_{H_i}.
+\]
+\end{enumerate}
+To compare this output with independent uniform signs, initially take
+\(Y\) uniform and independent of \(H,\sigma\). The tree in the following
+argument is used only in the proof. In particular the generator does
+not need to know which coordinates are influential.
+
+\subsection{Moments and the restriction tree}\label{sec:tree}
+
+For a multilinear polynomial \(P=\sum_S p_S x_S\), \(x_S=\prod_{i\in S}x_i\), of degree at most \(d\), let
+\[
+ N_P^2=\sum_S p_S^2,\qquad I_i=\sum_{S\ni i}p_S^2,\qquad V=\sum_i I_i\le dN_P^2.
+\]
+For independent coordinates, each a standard normal or a uniform sign,
+the squarefree monomials are orthonormal. Moreover
+\begin{equation}\label{eq:16}
+  \|P\|_4^2\le\sum_S3^{|S|}p_S^2\le3^d N_P^2.
+\end{equation}
+Indeed expand \(P=A+x_i B\) and apply Cauchy--Schwarz to get
+\[
+ \|P\|_4^4\le\|A\|_4^4+6\|A\|_4^2\|B\|_4^2+3\|B\|_4^4
+ \le(\|A\|_4^2+3\|B\|_4^2)^2.
+\]
+Induct on the variables. The normal even moments \((2l-1)!!\) follow by integration
+by parts, with zeroth moment one and odd moments zero. Whenever at most \(d\) of
+the variables in a designated sign family enter each monomial, \(4d\)-wise
+uniformity in that family suffices to preserve both moments, assuming independence
+from the other families.
+
+Generate paths by independent fair signs, using a fixed rule for choosing among
+violating coordinates. The norm \(N_P\) includes the constant coefficient. Call a
+node regular if \(I_i\le\tau N_P^2\) for all remaining coordinates. This includes
+zero. Otherwise query any violating coordinate. At each such step the conditional
+mean of the next \(N_P^2\) equals the present one, and the conditional mean of the
+next \(V\) equals \(V-I_i\), by averaging the two restricted coefficients \(p_S\pm
+p_{S\cup\{i\}}\). Freeze regular leaves.
+
+Start a stage at a nonzero node and normalize to \(N_P=1\). Use at most
+\(s=2d/\tau\) queries. If \(E\) is the event of still being nonregular at the end
+and \(N_j\) denotes the norm after \(j\) steps, then
+\[
+ d\ge \tau\sum_{j=0}^{s-1}\E[N_j^2\ind_{\{\text{active at }j\}}]
+ \ge \tau s\,\E[N_s^2\ind_E].
+\]
+The first inequality sums the expected decreases in \(V\).
+For the second, \(N_j^2\) is a martingale, including on frozen paths.
+We can therefore replace \(N_j^2\) in each expectation by \(N_s^2\), and
+\(E\) implies activity at every earlier step. Thus regular leaves have at least half
+of the squared norm in expectation. At a terminal node of this stage \(N_s^2\) is
+the conditional mean of \(P^2\) given the path, since the unqueried signs are
+uniform. Conditional Jensen gives \(\E N_s^4\le\E P^4\le9^d\). By Cauchy--Schwarz
+the probability of success is at least \(1/(4\cdot9^d)\). Repeat for \(4\cdot9^d
+u\) stages on the unfinished leaves, renormalizing for analysis at each start. The
+failure probability is at most \(e^{-u}\le2^{-u}\), with depth at most
+\begin{equation}\label{eq:17}
+ 8d\,9^d u/\tau\le D_* .
+\end{equation}
+Indeed \(8d\,9^d u\le 2^{3+5d+u}\le2^{4du}\) for \eqref{eq:14}.
+
+Here the probability bound at each stage holds conditionally on every
+unfinished path. Iterating it requires no independence between stages.
+
+\subsection{A Gaussian interval estimate}
+
+For independent standard normal coordinates \(g\) and \(N_P=1\), we claim
+\begin{equation}\label{eq:18}
+ \Pr(|P(g)|\le\delta)\le 8(2d+1)^2 9^d\,\delta^{1/(2d)}\le 2^{-u}.
+\end{equation}
+Use an independent copy \(g'\). The contribution to \(\E P(g')^2=1\)
+from \(|P(g')|<1/2\) is at most \(1/4\). By \eqref{eq:16} and Cauchy--Schwarz,
+\(\Pr(|P(g')|\ge1/2)\ge 1/(4\cdot9^d)\).
+Rotate the pair through an independent uniform angle \(\theta\).
+For fixed \(g,g'\) write
+\(p(\theta)=P(g\cos\theta+g'\sin\theta)\), a trigonometric polynomial
+of degree at most \(d\). The second rotated evaluation is
+\(p(\theta+\pi/2)\). We bound the angular probability of the joint event
+\[
+ |p(\theta)|\le\delta,\qquad |p(\theta+\pi/2)|\ge1/2 .
+\]
+The two evaluations can be dependent for a fixed pair.
+
+If the set \(|p|\le\delta\) has normalized length \(\alpha>0\),
+choose \(\ell=2d+1\) points in it separated by circular distance
+at least \(\alpha/(2\ell)\) in turns. Each chosen point excludes
+at most \(\alpha/\ell\) of the circle. Pairwise chord lengths are
+at least \(2\alpha/\ell\) by the sine chord inequality.
+The function \(z^d p(\theta)\), \(z=e^{i\theta}\), is a polynomial
+in \(z\) of degree at most \(2d\). Lagrange interpolation at the
+chosen points gives \(\sup|p|\le\ell\delta(\ell/\alpha)^{2d}\),
+since numerator chords have length at most two. Whenever the large
+value can occur, \(\sup|p|\ge1/2\) and hence
+\[
+ \alpha\le\ell(2\ell\delta)^{1/(2d)}
+       \le 2\ell^2\delta^{1/(2d)}.
+\]
+The joint event has measure zero if the large value is impossible or
+\(\alpha=0\). Average over \(g,g'\). Rotation preserves the joint
+Gaussian density, so the resulting probability is
+\(\Pr(|P(g)|\le\delta)\Pr(|P(g')|\ge1/2)\).
+Dividing by the second factor proves the first bound of \eqref{eq:18}.
+Finally \(8(2d+1)^2 9^d\le2^{12d}\) and
+\(\delta^{1/(2d)}=2^{-4u}\).
+
+\section{Smooth comparison on regular leaves}\label{sec:smooth}
+
+Take \(N_P=1\) and \(I_i\le\tau\). The following comparison applies also to a
+polynomial on any fixed subset of the original coordinates, using the original
+unrestricted hash and sign laws. Let \(\psi:\mathbb R\to[0,1]\) be three times
+continuously differentiable with the first three derivatives bounded by \(C\) from
+\eqref{eq:14}. For \(X=LY\) with uniform \(Y\), and also for independent uniform
+signs \(X\), we have
+\begin{equation}\label{eq:19}
+ |\E\psi(P(X))-\E\psi(P(g))|
+ \le 2^{16d^2}C(\sqrt\tau+m^{-1/2}).
+\end{equation}
+We prove this in two steps. Replacing the bucket signs by normals leaves
+a dependence between coordinates sharing a bucket. At fixed \(L\)
+these coordinates are perfectly correlated up to sign.
+
+\subsection{From bucket signs to bucket normals}
+
+Let \(z\) have independent standard normal entries in the buckets. Delete the
+monomials where two coordinates within one support collide. For either \(Y\) or
+\(z\) the expected square of the deleted sum is at most
+\[
+ d^2(2d)^d/m.
+\]
+Indeed, averaging over \(\sigma\) cancels the mixed terms between
+distinct supports. For each support
+the collision probability is at most \(d^2/m\) by a union bound. Given the hash,
+the expected square of its bucket product is at most \((2d)^d\) by the normal even
+moments or the sign bound. The two deletions together cost at most
+\(2Cd(2d)^{d/2}/\sqrt m\).
+
+Fix the hash. The retained polynomial is multilinear in the bucket
+variables. Replace them one at a time, writing the current polynomial as
+\(A+y_l B_l\). Put \(J_l=\sum_{i:H_i=l} I_i\). Orthogonality of the
+distinct sign supports and variance one in each other bucket give
+\(\E B_l^2\le J_l\). Each monomial of \(B_l\) contains at most \(d\)
+signs from \(\sigma\) and at most \(d-1\) other bucket variables.
+Thus \(4d\)-wise uniformity suffices for the fourth moment, even though
+the total degree can be \(2d-1\). By \eqref{eq:16},
+\[
+ \E|B_l|^3\le\|B_l\|_2\|B_l\|_4^2\le3^{2d}J_l^{3/2}.
+\]
+Conditional on the other variables, the Taylor terms through order two
+at \(A\) have matching expectations. The combined remainder costs at most
+\(C3^{2d}J_l^{3/2}\) after averaging, since \(1+\E|z_l|^3<6\).
+Pairwise independent hashing gives
+\begin{equation}\label{eq:20}
+ \sum_l J_l\le d,\quad \E\sum_l J_l^2\le d\tau+d^2/m,\quad
+ \E\sum_l J_l^{3/2}\le d\sqrt{\tau+d/m}.
+\end{equation}
+Indeed the diagonal contribution to the expected sum of squares is
+\(\sum_i I_i^2\le d\tau\), and the other pairs each collide with
+probability \(1/m\). Cauchy--Schwarz over buckets and then the hash
+gives the last bound. On independent input signs the same Taylor
+argument uses \(J_i=I_i\) with no deletion. Its cost is at most
+\(C3^{2d}d\sqrt\tau\).
+
+\subsection{From correlated to independent normals}
+
+Set \(D'=LL^\top-I\), so \(D'_{ij}=\sigma_i\sigma_j\ind_{\{H_i=H_j\}}\) off the
+diagonal and \(D'_{ii}=0\). With \(z,g\) independent let
+\[
+ x_t=\sqrt{1-t}\,g+\sqrt t\,Lz,\qquad v=\nabla P(x_t),\qquad W=\nabla^2P(x_t).
+\]
+At fixed \(L\) and \(0<t<1\), differentiation and Gaussian integration by parts give
+\begin{equation}\label{eq:21}
+ \frac{d}{dt}\E_{g,z}\psi(P(x_t))
+ =\tfrac12\E_{g,z}\left[\psi''(P(x_t))\,v^\top D'v+
+                       \psi'(P(x_t))\,\operatorname{tr}(D'W)\right].
+\end{equation}
+Indeed the velocity is \(-g/(2\sqrt{1-t})+Lz/(2\sqrt t)\). Using \(\E g_i
+f(g)=\E\partial_i f(g)\) from the normal density contracts the Hessian of the
+composition with \(-I/2\) and \(LL^\top/2\), respectively. Polynomial growth on
+compact interior intervals justifies the calculation. Bounded convergence gives
+continuity at both endpoints.
+
+\paragraph{The same signs occur twice.} The derivatives depend on the same hash and
+signs as \(D'\). To bound these contractions, write \(P^+=\sum_S|p_S|x_S\), and use
+independent uniform signs \(\xi\), one independent standard normal \(Z\) and the
+independent \(g\). Put
+\[
+ \widetilde x=\sqrt{1-t}\,g+\sqrt t\,\xi Z,\qquad
+ v^+=\nabla P^+(\widetilde x),\quad W^+=\nabla^2P^+(\widetilde x).
+\]
+Then
+\begin{equation}\label{eq:22}
+ \begin{aligned}
+ \E(v^\top D'v)^2&\le m^{-1}\E\big((\xi^\top v^+)^2-\|v^+\|_2^2\big)^2,\\
+ \E(\operatorname{tr}(D'W))^2&\le m^{-1}\E(\xi^\top W^+\xi)^2 .
+ \end{aligned}
+\end{equation}
+In both squares first expand the off-diagonal sums. For the gradient
+square there are at most \(4+4(d-1)=4d\) occurrences of \(\sigma\)
+per term. For the Hessian square the count is at most \(4+2(d-2)=2d\)
+when \(d\ge2\), and for \(d=1\) the Hessian vanishes. Only even sign
+multiplicities survive. All remaining Gaussian product moments are
+nonnegative, so replacing polynomial coefficients by their absolute
+values gives an upper bound.
+
+Keep the \(g_i\)'s separate and identify all bucket normals with a
+single \(Z\). This can only increase the moments. An odd multiplicity
+originally gives zero, and for even multiplicities all within-bucket
+pairings are among the pairings of the combined list. The remaining
+dependence on \(H\) consists of two collision indicators. Their product
+has expectation at most \(1/m\), since the first pair has distinct
+indices. Summing gives \eqref{eq:22}, with the \emph{same} \(\xi\) in the
+derivatives and the exterior factors. In the first line we have used
+\(\sum_{i\ne j}\xi_i\xi_j v_i^+v_j^+=(\xi^\top v^+)^2-\|v^+\|_2^2\)
+after taking the bounds term by term. In the second, the Hessian has
+zero diagonal by multilinearity.
+
+\paragraph{Why the signs cannot be resampled.}
+Take \(P=x_1\cdots x_d\) with \(d=3\) or \(4\). To illustrate \eqref{eq:22},
+hash distinct points of \(\mathbb F_4\) by a uniform affine map into
+four buckets. With probability \(1/4\) the slope vanishes and every pair
+collides. Otherwise the map is injective and both contractions vanish.
+At \(t=1\), on the constant map, write \(Z\) for the common normal.
+Then \(v_i=(\prod_j\sigma_j)\sigma_i Z^{d-1}\), so the contractions are
+\[
+ v^\top D'v=d(d-1)Z^{2d-2},\qquad
+ \operatorname{tr}(D'W)=d(d-1)\Big(\prod_i\sigma_i\Big) Z^{d-2}.
+\]
+Both bounds in \eqref{eq:22} are equalities. Resampling the exterior signs
+would replace the squared coefficient \(d^2(d-1)^2\) by
+\(\E[((\sum_i\omega_i)^2-d)^2]=2d(d-1)\) for independent fair
+\(\omega_i\). This is too small by a factor of three or six.
+Continuity gives the same obstruction near the endpoint. The example
+also shows why two collisions can cost \(1/m\) instead of \(1/m^2\).
+
+\paragraph{Moments of directional derivatives.}
+
+For a multilinear \(Q\) of degree at most \(d\) and \(k=0,1,2\), define
+\[
+ A_k(Q)=\sum_{\substack{i_1,\ldots,i_k\\\text{distinct}}}
+  \xi_{i_1}\cdots\xi_{i_k}(\partial_{i_1}\cdots\partial_{i_k} Q)(\widetilde x),
+ \qquad A_0(Q)=Q(\widetilde x).
+\]
+For \(M_d=(24d)^d\) we have
+\begin{equation}\label{eq:23}
+ \|A_k(Q)\|_4^2\le M_d d^{2k} N_Q^2.
+\end{equation}
+To see this, condition on \(Z\). For each support \(S\) choose \(J\subseteq S\)
+containing the marked derivative indices and all other indices contributing a sign.
+Terms collect on the orthogonal monomials \(\xi_Jg_{S\setminus J}\), with
+coefficient
+\[
+ q_S (|J|)_k(\sqrt t\,Z)^{|J|-k}(\sqrt{1-t})^{|S|-|J|}\quad (|J|\ge k),
+\]
+where \((l)_k\) counts ordered choices without replacement and \(q_S\) denotes the
+coefficient of \(x_S\) in \(Q\). For smaller \(J\) the coefficient is zero. By
+\eqref{eq:16} the conditional fourth norm squared is bounded by \(3^d 2^d
+d^{2k}N_Q^2\max(1,|Z|^{2d})\). Take the \(L^2\) norm in \(Z\), using
+\(\max(1,|Z|^{2d})^2\le1+|Z|^{4d}\). The normal moments give
+\(\sqrt{1+(4d-1)!!}\le(4d)^d\), since the last factor \(4d-1\) in the product is
+strictly below \(4d\) and there are \(2d\) factors. This proves \eqref{eq:23}.
+
+By \eqref{eq:23} applied to \(A_1(P^+)\) and each \(A_0(\partial_i P^+)\),
+the \(L^2\) norm of the first off-diagonal sum in \eqref{eq:22} is at most
+\[
+ \|A_1(P^+)\|_4^2+\sum_i\|A_0(\partial_i P^+)\|_4^2
+ \le M_d(d^2+\textstyle\sum_i I_i)\le M_d(d^2+d).
+\]
+For the second sum use \(\|A_2(P^+)\|_2\le\sqrt{M_d}d^2\).
+Average \eqref{eq:21} over the finite law of \(L\). By Cauchy--Schwarz and
+\eqref{eq:22} the absolute derivative is at most \(2CM_d d^2/\sqrt m\).
+Integrate first on \([\gamma,1-\gamma]\) for \(0<\gamma<1/2\),
+then let \(\gamma\downarrow0\) by bounded convergence. This avoids
+any assumption of nonsingularity at \(t=1\).
+
+Combining the two comparisons proves \eqref{eq:19}, since
+\[
+ 2d(2d)^{d/2}+3^{2d}d(1+\sqrt d)+2M_d d^2
+ \le 2^{16d^2}
+\]
+by \(d\le2^d\), \(9\le16\) and \(24d\le2^{5d}\).
+Indeed replacing \(d/2\) by \(d\) and \(\sqrt d\) by \(d\) bounds
+each of the three terms by \(2^{16d^2-2}\).
+
+\section{Coupling the tree to the hash}\label{sec:couple}
+The estimate \eqref{eq:19} averages over the original laws of the hash and
+the signs. Conditioning on a path generated by the hashed input
+could destroy precisely the independence used there. We compare path
+masses first and then work with a path drawn independently of the map.
+
+\subsection{Collision-free paths and the cost of overwriting}
+Draw a path from the tree of Section~\ref{sec:tree} using independent
+uniform input signs, independently of \(H,\sigma,Y\). Write \(S\) for
+the queried coordinates and \(\alpha_i\) for their answers. Let \(E\)
+be the event that their buckets are distinct. On \(E\) obtain \(Y'\)
+by overwriting just those buckets, setting
+\[
+ Y'_{H_i}=\sigma_i\alpha_i\qquad(i\in S).
+\]
+For fixed \(H,\sigma\), a collision-free path is followed by the hashed
+input precisely when its distinct buckets meet these constraints. This
+remains true for an adaptive tree because each preceding answer fixes
+the next query. Its probability is \(2^{-|S|}\) under both path laws,
+and its conditional bucket law is the overwritten law.
+
+Subtracting the sum over collision-free paths from one proves equality
+of the \emph{total} mass of colliding paths. Equality need not hold
+path by path, since two constraints on one bucket can be redundant
+or inconsistent. Averaging the union bound on the independent path
+gives a collision probability at most \(D_*^2/m\). Discard colliding
+paths and collision-free unfinished paths. Since their combined mass
+agrees, the difference in acceptance contributions is at most that
+mass, bounded by \(D_*^2/m+2^{-u}\). This is the first collision cost.
+
+For a fixed finished path, a zero leaf has the same sign in both
+experiments. At any other leaf normalize its polynomial \(P\) to
+\(N_P=1\) on the remaining coordinates, called the tail. Restrict
+\(L\) to these coordinates. Define \(Y'=Y\) off \(E\). We claim
+\begin{equation}\label{eq:24}
+ \E\ind_E|P(LY')-P(LY)|^2\le 4dD_*/m.
+\end{equation}
+The contribution of a support \(T\) to the difference is
+\[
+ p_T\Big(\prod_{i\in T}\sigma_i\Big)
+ \left(\prod_{i\in T}Y'_{H_i}-\prod_{i\in T}Y_{H_i}\right).
+\]
+Conditional on \(H,Y\), the parentheses involve at most \(d\) signs
+from the queried coordinates. In the square of the sum, distinct
+tail supports leave at least one tail sign of odd multiplicity.
+At most \(4d\) signs occur, so the mixed terms vanish after averaging.
+We have never fixed the values of the queried signs \(\sigma_i\).
+Each squared bucket difference is at most four and vanishes unless
+a coordinate of \(T\) hits a queried bucket. For fixed \(T,S\) the
+unconditional probability of such a hit is at most \(|T||S|/m\).
+Summing the squared coefficients proves \eqref{eq:24}.
+
+\subsection{Comparison of signs}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:ptf}]
+On \(0\le s\le1\) take
+\[
+ H_0(s)=\int_0^s140v^3(1-v)^3\,dv=35s^4-84s^5+70s^6-20s^7.
+\]
+Extend by zero on the left and one on the right. The first three
+derivatives vanish at both endpoints and have absolute coefficient
+sums \(1120,5040,18480\), respectively, on the unit interval. Thus
+\(\psi_-(x)=H_0(x/\delta)\) and \(\psi_+(x)=H_0(1+x/\delta)\)
+satisfy the hypotheses of \eqref{eq:19}. They obey
+\[
+ \psi_-(x)\le\ind_{\{x\ge0\}}\le\psi_+(x)
+\]
+including at zero, and agree outside \([-\delta,\delta]\).
+
+Write \(U\) for independent uniform signs on the tail, and put
+\(p_0=\Pr(P(U)\ge0)\) and \(p'=\ind_{\{P(LY')\ge0\}}\).
+The sandwich and \eqref{eq:24} imply
+\[
+\begin{aligned}
+ \E\ind_E(p'-p_0)
+ &\le C\sqrt{4dD_*/m}
+      +\E\ind_E\big(\psi_+(P(LY))-\E_U\psi_-(P(U))\big)\\
+ &\le C\sqrt{4dD_*/m}+D_*^2/m
+      +\E\psi_+(P(LY))-\E\psi_-(P(U)).
+\end{aligned}
+\]
+The first step uses the Lipschitz bound and Cauchy--Schwarz. The second
+extends a difference bounded in absolute value by one from \(E\) to
+the full hash law at cost \(\Pr(E^c)\le D_*^2/m\). This is the second
+collision cost. The reverse comparison uses the upper function on
+\(U\) and the lower function on \(LY\), with the same two costs.
+
+Apply \eqref{eq:19} twice under the original hash law to compare both terms
+with the same Gaussian input. The Gaussian sandwich gap is at most
+\(2^{-u}\) by \eqref{eq:18}. Averaging over the paths, including the discarded
+mass, bounds the acceptance error by
+\begin{equation}\label{eq:25}
+ 2\cdot2^{-u}+2D_*^2/m+C\sqrt{4dD_*/m}
+       +2^{16d^2+1}C(\sqrt\tau+m^{-1/2})
+ \le 5\cdot2^{-u}.
+\end{equation}
+Indeed the last three costs satisfy
+\[
+\begin{aligned}
+ 2D_*^2/m & = 2^{1-24du},\\
+ C\sqrt{4dD_*/m} &\le 2^{17+d-22du},\\
+ 2^{16d^2+1}C(\sqrt\tau+m^{-1/2}) &\le2^{16d^2+18-8du}.
+\end{aligned}
+\]
+Each is at most \(2^{-u}\) since \(u\ge1+64d^2\). Doubling the
+acceptance error gives the sign error. For every fixed \(L\),
+\(P(LY)\) for the original polynomial has degree at most \(d\) in
+the bucket signs, reducing repeated powers by \(Y_l^2=1\).
+Replacing the uniform \(Y\) by \eqref{eq:13} with parameter \(a+1\) costs at
+most \(2^{-a-1}\) in sign expectation. Thus the final error is at most
+\(10\cdot2^{-u}+2^{-a-1}\le2^{-a}\).
+
+If \(n\le m\), then \(h\le b=O_d(a)\). Otherwise the inner call has
+height \(b\) and precision \(a+1+8db=O_d(a)\). In either case
+\eqref{eq:11}--\eqref{eq:13} give a cost of \(O_d(a^{d+1})\) bits for the phase call.
+The hash and signs cost \((4d+2)w(h)=O_d(h)\) bits when used.
+Comparing \(h\) with \(b\) precedes any bucket allocation. Whenever
+buckets are used, \(m<n\), so evaluation takes polynomial time
+in \(n+a\) for fixed \(d\). The identity in \eqref{eq:15} supplies the cap.
+\end{proof}
+
+\subsection{The remaining accuracy gap}
+For thresholds, a counting argument explains the target
+\(\min\{n,O_d(h+a)\}\). Section~\ref{sec:fourier} bounds the number
+of labelings by \(B=(2D!+1)^D\). Choose a table of \(2^r\) independent
+uniform points and use the seed to select a row. For any fixed labeling,
+the probability that the empirical sign mean deviates by more than
+\(2^{-a}\) is at most
+\[
+ 2\exp(-2^r\,2^{-2a}/2).
+\]
+Indeed the log moment generating function of a centered sign has value
+and derivative zero at the origin, and its second derivative is a
+variance under exponential tilting, at most one. Thus its value at
+\(\lambda\) is at most \(\lambda^2/2\). Apply the exponential Markov
+bound to both tails with \(|\lambda|=2^{-a}\). A union bound succeeds
+for \(2^r>2^{2a+1}\log(2B)\). Since \(\log(2B)=n^{O_d(1)}\) for
+\(n\ge2\), this gives \(r=O_d(h+a)\) nonconstructively.
+
+Even halfspaces require this order up to the identity cap. If \(r<n\),
+a singleton in the support has probability at least \(2^{-r}\) under the
+generator and \(2^{-n}\) under the uniform law. A halfspace can isolate
+that vertex, giving sign error at least \(2^{-r}\), so \(r\ge a\).
+Also, if \(2^r<n\), the affine span of the support has dimension
+\(k\le n-2\). It contains at most \(2^k\) cube vertices since some
+projection onto \(k\) coordinates is injective on the span. Choose a
+hyperplane through this span avoiding every cube vertex outside it.
+Such a choice excludes only finitely many proper linear subspaces of
+the space of normals. The smaller of the two closed halfspaces has
+uniform mass at most \((1+1/4)/2\) and contains the entire support.
+The resulting sign error is at least \(3/4\), contradicting \(a\ge1\).
+
+The explicit construction pays \(O_d(h)\) for the signed map. It is the
+phase recursion in the reduced dimension, of height \(O_d(a)\), that
+contributes \(O_d(a^{d+1})\). Obtaining a polynomial-time evaluator
+at the counting bound remains open for general fixed degree.
+
+\clearpage
+\appendix
+\section{Cubic phases and the limits of two simpler approaches}\label{app:cubic}
+The examples here are independent of the proofs. The first shows
+what a large scalar phase average says about slices. The switch then
+separates the number of relevant singular directions from the number
+of row frequencies. A final example tests how far marginal uniformity
+alone can go.
+
+\subsection{A trilinear phase average}
+
+Let \(P_u\) be the law of an integer vector with independent coordinates.
+Coordinate \(i\) is the sum of a Poisson number of independent fair signs, with
+mean jump count \(u_i\ge0\). Write \(\rho(t)=1-\cos t\). Summing the series
+\(e^{-u}\sum_{k\ge0}u^k(\cos t)^k/k!\) gives the single-coordinate characteristic
+function \(e^{-u\rho(t)}\). For independent \(X,Y,Z\) with laws \(P_u,P_v,P_w\) and
+a real trilinear form \(T\), put \(A(z)_{ij}=T(e_i,e_j,z)\). Write
+\(F_A(u,v)=\E_{X,Y}e^{iX^\top AY}\) for a fixed matrix and \(F_T=F_T(u,v,w)\) for
+the three-way kernel. Then
+\begin{equation}\label{eq:26}
+ F_T=\E e^{iT(X,Y,Z)}
+ =\E_Z F_{A(Z)}(u,v)
+ =\E_{Y,Z}\exp\left(-\sum_i u_i\rho((A(Z)Y)_i)\right)\in(0,1].
+\end{equation}
+All three choices of the integrated variable are valid. With \(R(A)=-\log F_A(u,v)\), if \(F_T\ge\gamma>0\) then
+\[
+ \Pr(R(A(Z))\le B)\ge (\gamma-e^{-B})/(1-e^{-B})\qquad(B>0).
+\]
+Split the expectation on that event. This only controls a fraction of slices.
+
+Now let \(X,Y,Z\) be independent uniform bit vectors and let the primed vectors be
+independent copies. For any \(f,g,h\) of modulus at most one,
+\begin{equation}\label{eq:27}
+ \begin{aligned}
+ \left|\E f(Y,Z)g(X,Z)h(X,Y)e^{iT(X,Y,Z)}\right|^8
+ &\le \E e^{iT(X-X',Y-Y',Z-Z')}\\
+ &\le F_T(\ind/2,\ind/2,\ind/2).
+ \end{aligned}
+\end{equation}
+To obtain the first bound, take the squared norm of the inner average over \(X\)
+using Cauchy--Schwarz in \(Y,Z\), discarding the factor missing \(X\). Expand with
+\(X,X'\). Do the same for \(Y\), averaging the square over \(X,X',Z\) and
+discarding both factors missing \(Y\), then for \(Z\) over \(X,X',Y,Y'\).
+Multiplicative differences of the exponential give exactly the three additive
+differences by trilinearity. For the second bound integrate one difference group at
+a time, conditioning on the other two. Each coordinate has characteristic function
+\(\cos^2(t/2)=1-\rho(t)/2\in[0,e^{-\rho(t)/2}]\), so the bound replaces that group
+by signed Poisson variables and leaves the same trilinear form for the next
+comparison. This is a three-block box average.
+
+\subsection{Parity switches}
+On bits put \(Q=\pi(\sum_{\ell=1}^k z_\ell)\sum_{j=1}^m x_jy_j\) with \(k,m\ge1\).
+Both the ordinary phase mean and the box average in \eqref{eq:27} are exactly
+\((1+2^{-m})/2\). Modulo two, a fair bit and the difference of two fair bits are
+both fair. The switching parity is fair, and on its odd branch each pair
+contributes \(1/2\) independently. For signed Poisson rates \(1/2\), each
+\(x_j,y_j\) is odd with probability \(q=(1-e^{-1})/2\) by the characteristic
+function at \(\pi\). The switch sum is odd with probability \(q_k=(1-e^{-k})/2\),
+so
+\begin{equation}\label{eq:28}
+ F_Q=1-q_k+q_k(1-2q^2)^m.
+\end{equation}
+For \(k=1\) this is at least \(e^{-1/2}\) by the event of no switch jumps. For all
+\(k\) it is at least \(1/2\), while the odd-slice \(R\) is \(-m\log(1-2q^2)\).
+
+For an arbitrary center \(\theta\) in \((\mathbb R/2\pi\mathbb Z)^m\) take
+coordinatewise nearest points in \(\{0,\pi\}\) using circle distance
+\(\min_{l\in\mathbb Z}|t+2\pi l|\), breaking ties in favor of zero. Every differing
+coordinate costs at least \(\pi^2/4\) in squared distance. Hence a ball of squared
+radius \(R\) contains at most
+\[
+ \sum_{j\le 4R/\pi^2}\binom mj\le(m+1)^{1+\lfloor4R/\pi^2\rfloor}
+\]
+binary frequencies, summing only \(0\le j\le m\). This is \(2^{o(m)}\) when \(R\)
+is polylogarithmic in \(m\). On the odd branch the row frequency in \(y\) is
+uniform on the \(2^m\) vectors \(\pi x\bmod 2\pi\). Covering three quarters of the
+full row mass therefore needs \(2^{m-o(m)}\) centers. Also, after fewer than
+\(\min(k,m)\) coordinate queries, an unqueried switch bit and an untouched pair
+remain. The mixed third difference of the exponent on those bits is \(\pi\bmod
+2\pi\), whereas a quadratic has third difference zero. This rules out exact
+representation by such a shallow coordinate tree of quadratic phases.
+
+For the split \((z,x)\mid y\), the uniform column Gram kernel of this very example is
+\[
+  \E_{z,x}\overline{K((z,x),y)}K((z,x),y')
+       =\tfrac12+\tfrac12\ind_{\{y=y'\}}.
+\]
+Its operator on uniform columns has one eigenvalue \(1/2+2^{-m-1}\) and \(2^m-1\)
+eigenvalues \(2^{-m-1}\), by separating the constant function from its orthogonal
+complement. A cutoff between their square roots keeps just one direction. This
+illustrates why exponentially many well-separated row frequencies need not be
+individually tracked.
+
+\subsection{Disjoint triples and bounded independence}
+For \(m\) disjoint triples of uniform signs, their products are independent signs,
+so the phase of their unnormalized sum at frequency \(\theta\) has mean
+\((\cos\theta)^m\). For even \(m\) the sign mean with positive ties is the atom
+\(2^{-m}\binom m{m/2}\). For \(m=2j+1\), conditioning the input product to be
+\(+1\) preserves every marginal on at most \(3m-1\) inputs but changes the sign
+mean by
+\begin{equation}\label{eq:29}
+ 2^{-m}\sum_{l=0}^m(-1)^l\binom ml\sgn(m-2l)
+ =(-1)^j 4^{-j}\binom{2j}j.
+\end{equation}
+The relative density is one plus the full parity, so summing over any omitted
+coordinate gives uniform marginals. Pair the two halves of the alternating sum and
+use Pascal's rule to telescope. The magnitude is at least \(1/(2\sqrt j)\) for
+\(j\ge1\) by induction from \(j=1\) with ratio \((2j+1)/(2j+2)\). This illustrates
+a limitation of marginal uniformity alone, consistent with the more general
+bounded-independence question studied by Asagiri and Chen~\cite{AC}. If each
+coordinate independently chooses one of \(t\) buckets uniformly, the probability
+that some triple stays monochromatic is \(1-(1-t^{-2})^m\). This calculation
+assumes fully independent bucket choices. In the two-block recursion \eqref{eq:9},
+degree-three children retain all terms lying within a block.
+
+\paragraph{Why XOR alone does not lower degree.} In bits, fixing a flip pattern
+multiplies a top coefficient by \((-1)^j\) when \(j\) of its coordinates flip.
+Subtracting the original exponent leaves coefficient \(-2c\) for odd \(j\), which
+vanishes modulo \(2\pi\) for \(c=\pi\) but generally survives. In \eqref{eq:9} the
+translations preserve degree, and it is fixing one block of a crossing monomial
+that lowers it.
+
+\clearpage
+\section{Scope of computational verification}\label{app:checks}
+The companion program \texttt{verify.py} implements both evaluators
+and checks finite cases and symbolic inequalities. The general guarantees
+are proved analytically. No proof assistant was used.
+
+\paragraph{Evaluators.}
+For a positive rational tolerance \(A/B<1\), the bit length of
+\(\lfloor(B-1)/A\rfloor\) equals \(\lceil\log_2(B/A)\rceil\).
+A floating-point tolerance specifies its stored binary value. At
+\(n=2^{24}\), \(d=3\), \(a=2\), the phase generator uses \(3\,384\,976\)
+seed bits at \(p=2\). The threshold generator uses \(15\,998\,140\) bits
+at \(p=a+8dh=578\) by \eqref{eq:13}. For one prescribed threshold seed
+the program compares five output bits with a separate path evaluator.
+The degree-one and degree-two tests compare ten bits each. These seeds
+use small field multipliers for speed.
+
+\paragraph{Spectral estimates and recursion.}
+For \eqref{eq:1}--\eqref{eq:5} the tests use exact Walsh projections,
+Schur complements for both changes of measure, and explicit seed laws.
+Dense complex cubic and quartic cases use floating-point eigensystems
+and residual checks. Tests for \eqref{eq:6}--\eqref{eq:11} cover field
+orders, two multiplication algorithms, parity spectra, interpolation
+and length recurrences at selected degrees through \(31\).
+Symbolic checks expand exponent differences in shifted nonnegative
+variables after applying elementary bounds proved in the text.
+
+\paragraph{Thresholds and hashing.}
+For \eqref{eq:12}--\eqref{eq:15} exact elimination clears denominators
+at feasible vertices, and numerical Fourier inversion reconstructs
+signs, including examples with ties. Small enumerated cubes use the
+identity branch. The program checks lengths at and just above the hash
+cutoff for degrees one through three. Even the smallest cutoff is
+\(2^{10400}\). The hash map is exercised at smaller dimensions, with
+no full output generated at that cutoff.
+
+For \eqref{eq:16}--\eqref{eq:25} the checks include mixed moments,
+adaptive restrictions, rational circle interpolation, bucket collisions
+and influence sums. There are \(336\) exact differentiation checks for
+Gaussian expectations of quadratic and cubic powers of \(P\).
+The derivative bounds for the smooth step are checked separately.
+The program also checks the two squared contractions through degree
+four, including the factors of three and six in the shared-sign example,
+and enumerates the conditional overwritten laws on an adaptive tree.
+
+\paragraph{Cubic examples.}
+For \eqref{eq:26}--\eqref{eq:29} the program tests \(530\) tensors with
+exact residue weights. For a signed Poisson coordinate of rate \(u\)
+put \(c=e^{-u}\). Inverting the characteristic function at the fourth
+roots of unity gives masses
+\(\tfrac14((1+c)^2,1-c^2,(1-c)^2,1-c^2)\) modulo four, rational when
+\(c\) is rational. The other checks cover numerical nonlattice phases
+with a tail bound, box averages, switch spectra, torus distances,
+third differences, and conditioned parity on disjoint triples.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parsep}{0pt}
+\bibitem{AC}
+Ren Asagiri and Bo Chen.
+Fooling polynomial thresholds jointly.
+\emph{Hexagon}, 2026.
+\href{https://hexagonmath.org/2612.05630}{hexagon:2612.05630}.
+
+\bibitem{GKM}
+Parikshit Gopalan, Daniel M. Kane, and Raghu Meka.
+Pseudorandomness via the discrete Fourier transform.
+\emph{SIAM Journal on Computing} 47(6), 2451--2487, 2018.
+\doi{10.1137/16M1062132}.
+
+\bibitem{INW}
+Russell Impagliazzo, Noam Nisan, and Avi Wigderson.
+Pseudorandomness for network algorithms.
+In \emph{STOC 1994}, 356--364, 1994.
+\doi{10.1145/195058.195190}.
+
+\bibitem{KL}
+Valentine Kabanets and Zhenjian Lu.
+Satisfiability and derandomization for small polynomial threshold circuits.
+In \emph{APPROX/RANDOM 2018}, LIPIcs 116, 46:1--46:19, 2018.
+\doi{10.4230/LIPIcs.APPROX-RANDOM.2018.46}.
+
+\bibitem{KaneG}
+Daniel M. Kane.
+A pseudorandom generator for polynomial threshold functions of Gaussian
+with subpolynomial seed length.
+\href{https://arxiv.org/abs/1210.1280}{arXiv:1210.1280}, 2012.
+
+\bibitem{Kane}
+Daniel Kane.
+A structure theorem for poorly anticoncentrated polynomials of Gaussians
+and applications to the study of polynomial threshold functions.
+\emph{Annals of Probability} 45(3), 1612--1679, 2017.
+\doi{10.1214/16-AOP1097}.
+
+\bibitem{KR}
+Daniel Kane and Sankeerth Rao.
+A PRG for Boolean PTF of degree 2 with seed length subpolynomial in
+\(\epsilon\) and logarithmic in \(n\).
+In \emph{CCC 2018}, LIPIcs 102, 2:1--2:24, 2018.
+\doi{10.4230/LIPIcs.CCC.2018.2}.
+
+\bibitem{KM}
+Zander Kelley and Raghu Meka.
+Random restrictions and PRGs for PTFs in Gaussian space.
+In \emph{CCC 2022}, LIPIcs 234, 21:1--21:24, 2022.
+\doi{10.4230/LIPIcs.CCC.2022.21}.
+
+\bibitem{Kumar}
+Vinayak M. Kumar.
+New pseudorandom generators and correlation bounds using extractors.
+In \emph{ITCS 2025}, LIPIcs 325, 68:1--68:23, 2025.
+\doi{10.4230/LIPIcs.ITCS.2025.68}.
+
+\bibitem{LLNV}
+Chin Ho Lee, Shachar Lovett, Tejas Nareddy, and Emanuele Viola.
+Pseudorandom bits for low-degree modular polynomials.
+\emph{Electronic Colloquium on Computational Complexity},
+\href{https://eccc.weizmann.ac.il/report/2026/251/}{TR26-251}, 2026.
+
+\bibitem{MZ}
+Raghu Meka and David Zuckerman.
+Pseudorandom generators for polynomial threshold functions.
+\emph{SIAM Journal on Computing} 42(3), 1275--1301, 2013.
+\doi{10.1137/100811623}.
+
+\bibitem{OSTK}
+Ryan O'Donnell, Rocco A. Servedio, and Li-Yang Tan,
+with an appendix by Daniel Kane.
+Fooling Gaussian PTFs via local hyperconcentration.
+\href{https://arxiv.org/abs/2103.07809}{arXiv:2103.07809}, 2022.
+
+\bibitem{PW}
+Qian Peng and Peiwei Wu.
+\emph{An Explicit Polylogarithmic-Seed Pseudorandom Generator for Unrestricted Boolean Degree-2 Polynomial Threshold Functions}.
+Zenodo, December 27, 2026.
+\doi{10.5281/zenodo.25690605}.
+
+\bibitem{ST}
+Rocco A. Servedio and Li-Yang Tan.
+Luby--Veli\v{c}kovi\'{c}--Wigderson revisited: Improved correlation
+bounds and pseudorandom generators for depth-two circuits.
+In \emph{APPROX/RANDOM 2018}, LIPIcs 116, 56:1--56:20, 2018.
+\doi{10.4230/LIPIcs.APPROX-RANDOM.2018.56}.
+\end{thebibliography}
+\end{document}
