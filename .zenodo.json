@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publisher": "Zenodo",
   "publication_date": "2026-12-27",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "language": "eng",
   "creators": [
     {
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For every fixed degree d ≥ 1, one explicit generator on the Boolean cube preserves the joint distribution of any k real polynomial thresholds to total variation error ε. The seed has length O<sub>d</sub>(log(n+1) + k log<sup>d+1</sup>(2k/ε)), capped at n bits. The guarantee covers all Boolean functions of the labels, including intersections, with arbitrary real coefficients and ties.</p><p>The joint result extends the additive logarithmic dimension cost from one threshold to an entire tuple. A common signed hash reduces dimension. A decision tree tracks the influence of each gate under restrictions, and an overwrite argument restores the original hash distribution before a multivariate Gaussian comparison. An exact cyclic Fourier expansion then handles the joint events.</p><p>A separate generator approximates the expectation of every real polynomial phase exp(iP) of degree at most d using O<sub>d</sub>(log<sup>d</sup>(n+1) log(2n/ε)) bits. The proof transfers a fourth moment under independent lower-degree masks. A shared-mask example shows why control of the conditional marginals alone is insufficient.</p>",
+  "description": "For every fixed degree d ≥ 1, one explicit generator on the Boolean cube preserves the joint distribution of any k real polynomial thresholds to total variation error ε. The seed has length O_d(log(n+1) + k log^(d+1)(2k/ε)), capped at n bits. The guarantee covers all Boolean functions of the labels, including intersections, with arbitrary real coefficients and ties.\n\nThe joint result extends the additive logarithmic dimension cost from one threshold to an entire tuple. A common signed hash reduces dimension. A decision tree tracks the influence of each gate under restrictions, and an overwrite argument restores the original hash distribution before a multivariate Gaussian comparison. An exact cyclic Fourier expansion then handles the joint events.\n\nA separate generator approximates the expectation of every real polynomial phase exp(iP) of degree at most d using O_d(log^d(n+1) log(2n/ε)) bits. The proof transfers a fourth moment under independent lower-degree masks. A shared-mask example shows why control of the conditional marginals alone is insufficient.\n\nThe companion archive PTF-lean4-e2e-v201.tar.gz contains Lean 4 proofs of all eleven numbered results and uniform polynomial work bounds for both generators at each fixed degree in the charged evaluator model.",
   "keywords": [
     "pseudorandom generators",
     "polynomial threshold functions",

@@ -1159,8 +1159,24 @@ reduced precision to exercise the seed splits. Large examples use
 only the length recurrence. The constants in \eqref{eq:parameters}
 preclude a full compressed cubic run at these scales.
 
+\pdfbookmark[1]{Formalization}{formalization}\section*{Formalization}
+The companion archive contains Lean~4 proofs of all eleven numbered
+results. For each fixed degree \(d\), the polynomial \texttt{clockPoly d}
+bounds the work of constructing and evaluating either generator
+on every seed. Its argument is \(n+k+a\) in Theorem~\ref{th:joint}
+and \(m+p\) in Theorem~\ref{th:phase}. The evaluator charges for word
+operations, indexed reads, loops and array construction. Compiler
+transformations and hardware instruction counts lie outside this model.
+
+In Lemma~\ref{lem:smooth} the formal proof uses one random switch per
+bucket to compare the signed input with independent signs. It then uses
+a single product of standard normal coordinates for both comparisons.
+This finite switch argument replaces the Gaussian covariance
+interpolation in the proof above. The independent program
+\texttt{verify.py} checks finite examples.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{10}
 \small

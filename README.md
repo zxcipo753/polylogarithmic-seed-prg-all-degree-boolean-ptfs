@@ -5,7 +5,9 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Reference evaluators and checks](verify.py) · [Citation](CITATION.cff)
 
-The joint-threshold manuscript is staged as 2.0.0. The [original Zenodo deposit](https://doi.org/10.5281/zenodo.25692291) is the published 1.0.0 record. The DOI in the citation file identifies that deposit. No new version DOI is assigned here.
+This directory stages **v2.0.1**. The [published joint-threshold manuscript](https://doi.org/10.5281/zenodo.25693382) is v2.0.0. The top-level DOI in the citation file identifies the original deposit. No version DOI has been assigned here for v2.0.1.
+
+The separate release asset `PTF-lean4-e2e-v201.tar.gz` contains Lean 4 proofs of all eleven numbered results. Start with `SCOPE.md` for the theorem correspondence and `WORK.md` for the cost of evaluating a seed. For each fixed degree, `clockPoly d` bounds construction and evaluation under explicit charges for word operations, loops and arrays. The bound does not count hardware instructions. The proof of Lemma 10 uses finite bucket switches and a common Gaussian product. The manuscript gives a covariance interpolation proof.
 
 ## What the generators preserve
 
@@ -55,7 +57,7 @@ OMP_NUM_THREADS=1 python3 -I -B verify.py
 shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
-The verifier checks exact finite cases using integers and rational arithmetic. It tests field arithmetic and seed mixing, all 64 conditional mask pairs of a small spectral example, strict integer margins, all 256 events on three labels at period nine, 48 decision-tree comparisons, adaptive overwrites, Gaussian pairings and the shared-mask example. The universal conclusions are analytic.
+The verifier checks exact finite cases using integers and rational arithmetic. It tests field arithmetic and seed mixing, all 64 conditional mask pairs of a small spectral example, strict integer margins, all 256 events on three labels at period nine, 48 decision-tree comparisons, adaptive overwrites, Gaussian pairings and the shared-mask example. These finite checks run independently of the Lean proofs.
 
 The full-precision uncapped linear evaluation produces 32,768 signs. The cubic recursion replay uses deliberately reduced precision for 3,981 calls to check the seed splits. The large examples below compute lengths at full precision with $k=3$ and $a=10$. They do not allocate the outputs.
 
@@ -75,4 +77,4 @@ The bibliography is embedded in the source. To rebuild with Tectonic, run the fo
 tectonic main.tex
 ~~~
 
-The manifest covers all six other files, including `.zenodo.json`. A rebuild can change the PDF timestamp and its checksum.
+`SHA256SUMS.txt` covers the other five release files in this directory, namely `main.tex`, `main.pdf`, `verify.py`, `README.md` and `CITATION.cff`. The deposit metadata `.zenodo.json` is excluded. The separate Lean archive has its own `SHA256SUMS` inside. A rebuild can change the PDF timestamp and its checksum.

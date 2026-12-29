@@ -10,8 +10,8 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: 2.0.0
-date-released: 2026-12-27
+version: "2.0.1"
+date-released: "2026-12-27"
 doi: "10.5281/zenodo.25692291"
 repository-code: "https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs"
 keywords:
