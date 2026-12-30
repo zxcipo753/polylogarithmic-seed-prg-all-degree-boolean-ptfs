@@ -1455,36 +1455,33 @@ signs from \(120{,}448\) bits. The accompanying README gives a
 reproducible seed and output digest for this example.
 
 \pdfbookmark[1]{Formalization}{formalization}\section*{Formalization}
-All eleven numbered results of the elementary construction
-(Theorems~\ref{th:joint}--\ref{th:phase}, Lemmas~\ref{lem:residual},
-\ref{lem:fourier}, \ref{lem:fourth}, \ref{lem:window}, \ref{lem:tree},
-and~\ref{lem:smooth}, Corollary~\ref{cor:mix}, and
-Propositions~\ref{prop:hash} and~\ref{prop:shared}) are formally proved
-in Lean~4 in the companion archive accompanying the public repository
-(\url{https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs})
-and archival series (\doi{10.5281/zenodo.25692290}).
-These concern the original parameter choices in
-\eqref{eq:rec} and \eqref{eq:exact}. For each fixed degree \(d\), the
-polynomial \texttt{clockPoly d}
-bounds the work of constructing and evaluating either generator
-on every seed. Its argument is \(n+k+a\) in Theorem~\ref{th:joint}
-and \(m+p\) in Theorem~\ref{th:phase}. The cost is the sum of plan construction and one invocation
-on indexed seed bits. It includes the field products, all four
-child calls at a split, storage of their outputs and each row of
-the signed projection, using an explicit polynomial allowance per word
-operation in this abstract model rather than hardware instruction counts.
+The companion archive \texttt{PTF-lean4-e2e-v204.tar.gz} contains
+Lean~4 proofs of the eleven numbered results for the construction in
+\eqref{eq:rec} and \eqref{eq:exact}. The
+\href{https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs}{source repository}
+and the \href{https://doi.org/10.5281/zenodo.25692290}{archival series}
+identify the paper. The archive's \texttt{SCOPE.md} matches the
+statements to their Lean declarations.
+
+For fixed degree \(d\), the planner constructs one evaluation plan
+from the integer parameters before seeing the seed. The polynomial
+\texttt{clockPoly d} bounds the cost of planning and one execution
+for every seed, at \(n+k+a\) in Theorem~\ref{th:joint} and \(m+p\)
+in Theorem~\ref{th:phase}. The abstract word machine charges for
+field products, the shift, all four child calls at a split, packed
+storage, each row of the signed projection, and input and output.
+The bound uses a polynomial allowance per block of word operations.
+It does not measure the running time of compiled code.
 
 For Lemma~\ref{lem:residual} the formal proof constructs the
-separated part by finite operator iteration. In
-Lemma~\ref{lem:smooth} it uses one random switch per
-bucket to compare the signed input with independent signs. It then uses
-a single product of standard normal coordinates for both comparisons.
-This finite switch argument replaces the Gaussian covariance
-interpolation above. The refinements in Sections~\ref{sec:variants}
-and~\ref{sec:limits}, and the matching upper bound after
-Proposition~\ref{prop:shared}, are analytic arguments outside the
-archive. The independent program \texttt{verify.py} checks finite
-examples of the original construction.
+separated part by finite operator iteration. For
+Lemma~\ref{lem:smooth} it switches one bucket at a time and compares
+both inputs with the same product of standard normals. This replaces
+the covariance interpolation in the paper. The alternative seed
+bounds in Section~\ref{sec:variants}, the sampling benchmarks in
+Section~\ref{sec:limits}, and the upper bound after
+Proposition~\ref{prop:shared} lie outside the formalization.
+The separate program \texttt{verify.py} checks finite examples.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

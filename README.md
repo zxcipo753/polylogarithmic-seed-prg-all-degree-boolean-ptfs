@@ -5,11 +5,11 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) · [Reference evaluators](verify.py) · [Citation](CITATION.cff)
 
-[Published joint-threshold paper and Lean 4 formalization, v2.0.1](https://doi.org/10.5281/zenodo.25749113) · [All published versions (Concept DOI)](https://doi.org/10.5281/zenodo.25692290) · [GitHub Releases](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases)
+[All published versions](https://doi.org/10.5281/zenodo.25692290) · [Previous manuscript (v2.0.3)](https://doi.org/10.5281/zenodo.25801627) · [GitHub releases](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases)
 
-This revision (v2.0.3, original release date December 27, 2026) preserves all eleven numbered results, exact seed formulas, and proof specifications while improving exposition, motivation, and literature comparisons for Section 1, Section 2, Section 6, and Section 11. Relative to v2.0.1 it also includes the two seed-shortening refinements (Section 9.1), the arbitrary-table seed-length benchmarks (Section 9.2), and the matching tail upper bound following Proposition 11.
+The v2.0.4 companion archive `PTF-lean4-e2e-v204.tar.gz` pairs the eleven numbered results with their Lean 4 statements. The mathematical text and references are unchanged from v2.0.3. The archive describes the cost of planning and running each generator and includes an offline check of the source and proof records.
 
-The verified companion Lean 4 archive `PTF-lean4-e2e-v201.tar.gz` (SHA-256 `20a6810863165f6a9a38d9dfe4214f9fcb8eb5f0f2f8a36e097f317d90d9aae5`, available on [Zenodo 25749113](https://doi.org/10.5281/zenodo.25749113) and the [GitHub Release assets](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases/tag/v2.0.1)) proves all eleven numbered mathematical results carried over in this revision. See `SCOPE.md` inside that archive for the statement correspondence and `WORK.md` for the charge assigned to each operation. The analytic refinements in Sections 9.1 and 9.2 and the upper bound following Proposition 11 are analytic arguments outside the Lean archive.
+Archive SHA-256 is `d90195bd73e83a830d6e8e7423397663db7b680eb9cfb815c44f10f5861d4849`.
 
 ## What the generators preserve
 
@@ -130,21 +130,35 @@ The dimension $2^{40}$ example only constructs a length table. The smaller examp
 
 ## Formalization and work
 
-The counted evaluator includes construction, word operations, seed reads, copying, every child invocation and the evaluation of each row of the projection. For fixed degree, the polynomial clockPoly d bounds the total on every seed. These are charges in a specified work model. They do not predict hardware instruction counts or elapsed time. The proof of Lemma 3 uses a finite operator iteration. The proof of Lemma 10 switches individual buckets and then uses a common Gaussian product.
+The two main theorems use the same generator for every admissible test at fixed integer parameters. In the abstract word machine, `clockPoly d` bounds planning plus one execution on every seed. The bill includes the shift, field products, all four child calls at each split, packed storage, the signed projection and input and output. The proofs give no timing bound for compiled Lean or Python code.
 
-Extract `PTF-lean4-e2e-v201.tar.gz` in an empty directory. The bundled validator reads the stored proof stream, inventory, and two sets of historical kernel reports without replaying the kernel; its source-digest check expects `PAPER` to point to the [v2.0.1 source directory](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/tree/v2.0.1) containing `main.tex`, `verify.py`, and `README.md`. From the extracted directory, run
+The proof of Lemma 3 uses finite operator iteration. The proof of Lemma 10 switches individual buckets and uses one product of independent standard normals for both comparisons. The formalization excludes the alternative seed bounds in Section 9.1, the benchmarks in Section 9.2 and the upper bound after Proposition 11.
+
+Check the archive digest above before extraction. Run these commands in a directory containing the archive and this manuscript's source, with no existing PTF directory.
 
 ~~~sh
-shasum -a 256 -c SHA256SUMS
-OMP_NUM_THREADS=1 python3 -B -W error validate.py "$PAPER"
+shasum -a 256 PTF-lean4-e2e-v204.tar.gz
+tar -xzf PTF-lean4-e2e-v204.tar.gz
+(
+  cd PTF
+  shasum -a 256 -c SHA256SUMS
+  python3 -IB -W error report.py ../main.tex --show
+)
 ~~~
+
+Inside the archive, `SCOPE.md` maps each result to its proof, and `COST.md` describes the operation counts. The report checks the two archived kernel runs and the exported declarations. It accepts the exact v2.0.3 and v2.0.4 TeX files. Without an argument it looks for `../upstream/main.tex` and otherwise checks the bundle alone. This offline check does not rerun a proof kernel.
 
 ## Building the manuscript
 
-The bibliography is embedded in the source. To rebuild with Tectonic, run the following command after checking the supplied files.
+The bibliography is embedded in the source. With the same cached resources and Tectonic installation, rebuild from this directory using
 
 ~~~sh
-tectonic main.tex
+SOURCE_DATE_EPOCH=0 tectonic --only-cached -Z deterministic-mode main.tex
+shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
-`SHA256SUMS.txt` covers the five tracked files (`CITATION.cff`, `README.md`, `main.pdf`, `main.tex`, and `verify.py`); the digest of the companion Lean 4 archive `PTF-lean4-e2e-v201.tar.gz` is listed above and checked internally by its own `SHA256SUMS` file. A rebuilt PDF can have a different timestamp and digest.
+The five checksums cover the citation file, this README, the PDF, its source and the finite verifier. The archive digest appears separately above.
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

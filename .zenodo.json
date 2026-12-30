@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publisher": "Zenodo",
   "publication_date": "2026-12-27",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "language": "eng",
   "creators": [
     {
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "For every fixed d ≥ 1, we construct an explicit generator that fools every Boolean function of k arbitrary real polynomial thresholds of degree at most d on the uniform n-dimensional sign cube to error 0 < ε < 1 using O_d(log(n+1) + k log^(d+1)(2k/ε)) random bits, capped at n, where ties count as positive. Equivalently, the joint label law has total variation error at most ε, and evaluation takes polynomial time in n + k + log(1/ε) without access to the tests.\n\nA single signed hash pays the logarithmic dimension cost for the whole tuple: a shared reduction in dimension preserves the joint law even when the tests use exactly the same variables. After this reduction, an exact Fourier expansion lets us handle every event by fooling real polynomial phases. Our recursive phase generator approximates every expectation of e^(iP) for deg P ≤ d to error ε with O_d(log^d(n+1) log(2n/ε)) bits.\n\nCompanion Lean 4 archive PTF-lean4-e2e-v201.tar.gz formalizes the eleven numbered results of the manuscript; the analytic refinements in Sections 9.1 and 9.2 and the tail upper bound following Proposition 11 are analytic arguments outside the Lean archive.",
+  "description": "For every fixed d ≥ 1, we construct an explicit generator that fools every Boolean function of k arbitrary real polynomial thresholds of degree at most d on the uniform n-dimensional sign cube to error 0 < ε < 1 using O_d(log(n+1) + k log^(d+1)(2k/ε)) random bits, capped at n, where ties count as positive. Equivalently, the joint label law has total variation error at most ε, and evaluation takes polynomial time in n + k + log(1/ε) without access to the tests.\n\nA single signed hash pays the logarithmic dimension cost for the whole tuple. A shared reduction in dimension preserves the joint law even when the tests use exactly the same variables. After this reduction, an exact Fourier expansion lets us handle every event by fooling real polynomial phases. Our recursive phase generator approximates every expectation of e^(iP) for deg P ≤ d to error ε with O_d(log^d(n+1) log(2n/ε)) bits.\n\nThe Lean 4 companion proves the numbered results for the original construction, including polynomial bounds for planning and evaluation on an abstract word machine.",
   "keywords": [
     "pseudorandom generators",
     "polynomial threshold functions",
@@ -31,10 +31,31 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25692290",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25801627",
+      "scheme": "doi",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs",
       "scheme": "url",
       "relation": "isSupplementedBy",
       "resource_type": "software"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
     }
   ]
 }
