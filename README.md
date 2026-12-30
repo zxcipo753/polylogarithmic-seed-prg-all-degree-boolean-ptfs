@@ -5,11 +5,11 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) · [Reference evaluators](verify.py) · [Citation](CITATION.cff)
 
-[Published joint-threshold paper and formalization, v2.0.1](https://doi.org/10.5281/zenodo.25749113) · [All published versions](https://doi.org/10.5281/zenodo.25692290)
+[Published joint-threshold paper and Lean 4 formalization, v2.0.1](https://doi.org/10.5281/zenodo.25749113) · [All published versions (Concept DOI)](https://doi.org/10.5281/zenodo.25692290) · [GitHub Releases](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases)
 
-This source revision (v2.1.0) keeps the two generator specifications and their exact seed lengths. It gives two ways to shorten the seed, determines the optimal order of the seed length for both problems with arbitrary output tables and proves a matching upper bound for the tail discrepancy of the shared-mask score. The date above is the original release date. The version DOI above identifies the published predecessor.
+This revision (v2.0.3, original release date December 27, 2026) preserves all eleven numbered results, exact seed formulas, and proof specifications while improving exposition, motivation, and literature comparisons for Section 1, Section 2, Section 6, and Section 11. Relative to v2.0.1 it also includes the two seed-shortening refinements (Section 9.1), the arbitrary-table seed-length benchmarks (Section 9.2), and the matching tail upper bound following Proposition 11.
 
-The companion [PTF-lean4-e2e-v210.tar.gz](PTF-lean4-e2e-v210.tar.gz) covers all eleven numbered results in Lean 4. It reuses the published proofs and archived kernel reports. The index and manuscript digest refer to this revision. See SCOPE.md for the statement correspondence and WORK.md for the charge assigned to each operation. The analytic refinements in Sections 9.1 and 9.2 and the upper bound following Proposition 11 lie outside that coverage.
+The verified companion Lean 4 archive `PTF-lean4-e2e-v201.tar.gz` (SHA-256 `20a6810863165f6a9a38d9dfe4214f9fcb8eb5f0f2f8a36e097f317d90d9aae5`, available on [Zenodo 25749113](https://doi.org/10.5281/zenodo.25749113) and the [GitHub Release assets](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases/tag/v2.0.1)) proves all eleven numbered mathematical results carried over in this revision. See `SCOPE.md` inside that archive for the statement correspondence and `WORK.md` for the charge assigned to each operation. The analytic refinements in Sections 9.1 and 9.2 and the upper bound following Proposition 11 are analytic arguments outside the Lean archive.
 
 ## What the generators preserve
 
@@ -132,7 +132,7 @@ The dimension $2^{40}$ example only constructs a length table. The smaller examp
 
 The counted evaluator includes construction, word operations, seed reads, copying, every child invocation and the evaluation of each row of the projection. For fixed degree, the polynomial clockPoly d bounds the total on every seed. These are charges in a specified work model. They do not predict hardware instruction counts or elapsed time. The proof of Lemma 3 uses a finite operator iteration. The proof of Lemma 10 switches individual buckets and then uses a common Gaussian product.
 
-Extract the companion in an empty directory. The bundled validator reads the stored proof stream, inventory and two sets of historical reports, without replaying the kernel. From the extracted directory, with PAPER set to the manuscript directory, run
+Extract `PTF-lean4-e2e-v201.tar.gz` in an empty directory. The bundled validator reads the stored proof stream, inventory, and two sets of historical kernel reports without replaying the kernel; its source-digest check expects `PAPER` to point to the [v2.0.1 source directory](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/tree/v2.0.1) containing `main.tex`, `verify.py`, and `README.md`. From the extracted directory, run
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS
@@ -147,4 +147,4 @@ The bibliography is embedded in the source. To rebuild with Tectonic, run the fo
 tectonic main.tex
 ~~~
 
-The checksum list covers the manuscript, source, reference program, citation and deposit metadata, this README and the companion archive. A rebuilt PDF can have a different timestamp and digest. The archive also has an internal SHA256SUMS file.
+`SHA256SUMS.txt` covers the five tracked files (`CITATION.cff`, `README.md`, `main.pdf`, `main.tex`, and `verify.py`); the digest of the companion Lean 4 archive `PTF-lean4-e2e-v201.tar.gz` is listed above and checked internally by its own `SHA256SUMS` file. A rebuilt PDF can have a different timestamp and digest.

@@ -35,27 +35,25 @@ and for Real Polynomial Phases on the Boolean Cube}
 \maketitle
 \vspace{-1.4em}
 \begin{abstract}
-For every fixed \(d\ge1\), we construct a generator that fools every
-Boolean function of \(k\) real polynomial thresholds of degree at most
-\(d\) on the uniform \(n\)-dimensional sign cube to error
+For every fixed \(d\ge1\), we construct an explicit generator that fools
+every Boolean function of \(k\) arbitrary real polynomial thresholds of
+degree at most \(d\) on the uniform \(n\)-dimensional sign cube to error
 \(0<\varepsilon<1\) using
 \[
  O_d\!\left(\log(n+1)+k\log^{d+1}(2k/\varepsilon)\right)
 \]
-random bits, capped at \(n\). Equivalently, the joint label law has
-total variation error at most \(\varepsilon\). The coefficients are
-arbitrary reals and ties count as positive. Evaluation takes polynomial
-time in \(n+k+\log(1/\varepsilon)\) without access to the tests.
+random bits, capped at \(n\), where ties count as positive. Equivalently,
+the joint label law has total variation error at most \(\varepsilon\),
+and evaluation takes polynomial time in \(n+k+\log(1/\varepsilon)\)
+without access to the tests.
 A single signed hash pays the logarithmic dimension cost for the
-whole tuple. We analyze it by charging adaptive queries to individual
-gates and undoing the resulting changes to bucket signs.
-An exact Fourier expansion reduces joint events to real polynomial
-phases. Our recursion approximates every expectation of \(e^{iP}\)
-for \(\deg P\le d\) to error \(\varepsilon\) with
-\(O_d(\log^d(n+1)\log(2n/\varepsilon))\) bits. Starting
-with the Fourier-shape generator of Gopalan, Kane and Meka
-replaces one factor of \(\log(n+1)\) in this phase bound by
-\(\log^2(2+\log(n/\varepsilon))\).
+whole tuple: a shared reduction in dimension preserves the joint law
+even when the tests use exactly the same variables. After this
+reduction, an exact Fourier expansion lets us handle every event by
+fooling real polynomial phases. Our recursive phase generator
+approximates every expectation of \(e^{iP}\) for \(\deg P\le d\) to
+error \(\varepsilon\) with
+\(O_d(\log^d(n+1)\log(2n/\varepsilon))\) bits.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -73,13 +71,10 @@ accuracy bits.
 
 Write \(U_n\) for a uniform point of \(\cube n\) and
 \(h(v)=\lceil\log_2(v+1)\rceil\) for integers \(v\ge0\).
-For a tuple \(\pv=(P_1,\ldots,P_k)\) of real polynomials let
-\[
- S_{\pv}(x)=(\ind_{\{P_j(x)\ge0\}})_{j=1}^k .
-\]
-We write \(\tv\) for the maximum absolute difference of event
-probabilities. Throughout, each generator name denotes either the map
-or its output on a uniform binary seed, as indicated by the argument.
+For a tuple \(\pv=(P_1,\ldots,P_k)\) of real polynomials, set
+\(S_{\pv}(x)=(\ind_{\{P_j(x)\ge0\}})_{j=1}^k\),
+and write \(\tv\) for total variation distance (the maximum absolute
+difference of event probabilities).
 
 \begin{theorem}[Joint thresholds]\label{th:joint}
 Fix an integer \(d\ge1\). For all integers \(n,k,a\ge1\) there is an explicit map
@@ -97,17 +92,6 @@ The map is computable in time polynomial in \(n+k+a\) from these
 integer parameters and the seed alone.
 \end{theorem}
 
-Thus \(a=\lceil\log_2(1/\varepsilon)\rceil\) suffices for
-\(0<\varepsilon<1\). The maximum in \eqref{eq:joint} includes every
-Boolean function of the labels, in particular their intersection.
-The same law handles strict thresholds by complementing the test for
-\(-P_j\). To record zero separately, use the construction for \(2k\)
-gates and read both \(P_j\) and \(-P_j\).
-For tests of the answers with values in \([-1,1]\), increasing \(a\)
-by one suffices, since the sum of the absolute differences of the point
-masses equals twice the total variation distance. Passing between bits
-and signs by an affine substitution preserves the degree bound.
-
 \begin{theorem}[Real polynomial phases]\label{th:phase}
 For fixed \(d\ge1\) and integers \(m,p\ge1\), put
 \(H=\lceil\log_2 m\rceil\). There is an explicit generator \(D\)
@@ -121,20 +105,31 @@ Evaluation takes polynomial time in \(m+p\). The supremum is over
 all real coefficients.
 \end{theorem}
 
-For example, the phase theorem controls every Fourier coefficient of
-the joint distribution of several real polynomials modulo \(2\pi\),
-since any integer linear combination still has degree at most \(d\).
-This is a bound on each character separately. The total variation
-statement in Theorem~\ref{th:joint} concerns the finite vector of
-threshold labels.
+Throughout, each generator name denotes either the map or its output on
+a uniform binary seed, as indicated by the argument. In
+Theorem~\ref{th:joint}, taking \(a=\lceil\log_2(1/\varepsilon)\rceil\)
+gives error at most \(\varepsilon\) for every Boolean function of the
+labels, in particular their intersection. Strict thresholds follow by
+complementing \(-P_j\), recording zero separately uses \(2k\) gates
+\(P_j\) and \(-P_j\), and passing between bits and signs by an affine
+substitution preserves the degree bound. For statistics valued in
+\([-1,1]\), one extra bit suffices since the error is at most twice the
+total variation distance. In Theorem~\ref{th:phase}, every integer
+linear combination of several real polynomials still has degree at most
+\(d\), so each character of their joint law modulo \(2\pi\) is
+controlled separately, whereas~\eqref{eq:joint} controls the entire
+finite vector of threshold labels in total variation.
 
 Both theorems use an elementary binary-field construction.
-Section~\ref{sec:variants} also gives a shorter seed in some regimes
-by changing just the linear case. For instance, for one quadratic
-threshold we obtain \(O(\log(n+1)+a^3)\) bits directly and
-\(O(\log(n+1)+a^2\log^2(2+a))\) with the Fourier-shape generator
-of Gopalan, Kane and Meka~\cite{GKM}. The Lean~4 archive covers
-the eleven numbered results for the elementary construction.
+Section~\ref{sec:variants} records two independent seed-shortening
+refinements: a tighter elementary precision schedule that improves the
+constants without external generators, and an alternative that replaces
+just the linear base case with the Fourier-shape generator of Gopalan,
+Kane and Meka~\cite{GKM} (for one quadratic threshold this lowers
+\(O(\log(n+1)+a^3)\) to \(O(\log(n+1)+a^2\log^2(2+a))\)).
+Section~\ref{sec:limits} establishes the optimal non-explicit seed
+lengths with arbitrary output tables to measure what remains between
+our explicit bounds and the existential benchmark.
 
 \subsection{Previous work and the dimension cost}
 We compare seed lengths for \(0<\varepsilon\le 1/2\).
@@ -154,19 +149,31 @@ Indeed, in the bit representation a threshold of the squarefree
 monomials is a threshold of ANDs of size \((n+1)^{O(d)}\).
 For a single top threshold, Kumar~\cite[Theorem~30]{Kumar} gives
 \(2^{O(\sqrt{d\log(n+1)})}+O(a^{2.01})\) by the same substitution.
-For \(d\ge3\) this bound can be smaller at high precision. The
-advantage of Theorem~\ref{th:joint} for one gate is especially clear
-at \(a=O(\log(n+1))\), where the entire seed is polylogarithmic in
-\(n+1\) for every fixed \(d\).
+At high precision Kumar's bound can be smaller than the displayed bound
+in Theorem~\ref{th:joint} for a single gate. There is also a direct
+option: applying Theorem~\ref{th:phase} to the expansion in
+Lemma~\ref{lem:fourier} on the original cube gives
+\(O_d((a+\log(n+1))\log^d(n+1))\) bits for one gate, which is linear
+in \(a\) once \(a\) dominates \(\log(n+1)\). By contrast,
+Theorem~\ref{th:joint} makes the dimension cost strictly additive at
+\(a=O(\log(n+1))\), where the entire seed is polylogarithmic in
+\(n+1\) for every fixed \(d\). Without an efficiency requirement,
+Section~\ref{sec:limits} shows that an arbitrary output table needs
+\(\Theta_d(\min\{n,k+a+\log(n+1)\})\) bits for \(a\ge2\), leaving an
+explicit-construction gap in the powers of \(a\) and \(\log(2k)\).
 
 For quadratics, Kane and Rao~\cite[Theorem~1]{KR} reduced the
 dimension to \(\operatorname{poly}(1/\varepsilon)\) at an additive
 cost of \(O(\log(n+1))\) bits, giving a seed of length
 \(O(\log(n+1)+(1/\varepsilon)^{o(1)})\).
 Our earlier quadratic construction~\cite[Theorem~9]{PW} used
-\(O(\log(n+1)+a^{10})\) bits. Theorem~\ref{th:joint} separates the
-dimension and accuracy costs for every fixed degree, with one
-reduction for all the gates.
+\(O(\log(n+1)+a^{10})\) bits and already relied on integer
+representatives, Fourier inversion, and a coupling that overwrites
+queried buckets. Here a single decision tree must handle all \(k\)
+gates even when a query for one gate destroys regularity for another,
+and the phase generator works recursively in the degree, separating the
+dimension and accuracy costs for every fixed \(d\) with one reduction
+for the entire tuple.
 
 For arbitrary functions of \(k\) halfspaces, the general bound of
 Gopalan, O'Donnell, Wu and Zuckerman~\cite{GOWZ} on the uniform cube
@@ -217,30 +224,48 @@ map \(m\) signs to \(n\) signs by a random signed hash common to all
 that this single reduction preserves the \emph{joint} law. Separate
 reductions of individual gates would leave their correlations uncontrolled.
 
-There are two uses of independence in this argument. In the phase
-generator, terms meeting both halves of a split drop in degree upon
-fixing either half. This allows us to reuse a seed across the split in
-the spirit of Impagliazzo, Nisan and Wigderson~\cite{INW}. We supply
-two fresh lower-degree masks. A singular value decomposition under
-uniform input isolates products of one-block functions. We bound the
-remaining correlation under the actual masked input by changing the
-four variables of a fourth moment one at a time
-(Sections~\ref{sec:seed}--\ref{sec:phase}).
+Fixing either half of the input lowers the degree of every crossing
+monomial. How far does that get us? On bits, the matrix with entries
+\((-1)^{x\cdot y}\) has linear phases in every row and column, yet has
+full rank. For a general crossing phase, we use seed mixing in the
+spirit of Impagliazzo, Nisan and Wigderson~\cite{INW} only on the large
+singular modes of the uniform-input operator. Under uniform inputs the
+remaining modes have a small rectangular fourth moment. Conditional on
+the two child seeds, two fresh independent lower-degree masks produce a
+product distribution across the split. Each mask fools lower-degree
+phases, so we can transfer the fourth-moment estimate to the masked
+inputs one vector at a time (Sections~\ref{sec:seed}--\ref{sec:phase}).
 
-In the dimension reduction, a query made for one gate can make another
-gate irregular. One decision tree therefore monitors all gates.
-Even on a finished path, conditioning on the queried bucket labels
-would alter the distribution of the remaining labels. We instead
-overwrite the queried buckets, estimate the change and restore the
-original law before applying a Gaussian comparison
-(Sections~\ref{sec:reduce}--\ref{sec:paths}). Section~\ref{sec:map}
-specifies the full evaluator. Its only inputs are the integer
-parameters and the seed. The tree, Gaussian comparisons, matrix
-decomposition and Fourier expansion are all tools of the analysis.
-In particular the evaluator never enumerates the \(2^k\) label
-patterns or computes an approximation to a real coefficient.
+Now consider the two tests \(x_1\) and \(1+x_1+x_2+x_3\). At a relative
+influence cutoff of \(1/3\), only the first test asks to read \(x_1\).
+If the answer is \(-1\), the second test becomes irregular. We
+therefore recheck every gate after each answer and charge the query to
+the gate that requested it. A further difficulty arises when we try to
+follow this path on hashed inputs: even learning that two queried
+buckets are distinct can change the law of the remaining pairwise
+independent labels. We instead overwrite the queried buckets, estimate
+the change, and restore the original hash law before applying a common
+Gaussian comparison (Sections~\ref{sec:reduce}--\ref{sec:paths}).
+
+At evaluation time the algorithm itself is simple
+(Section~\ref{sec:map}): given only the integer parameters and the seed,
+it computes \(m=\min(n,M)\) and the recursive length table; if the seed
+budget hits \(n\) it outputs uniform bits directly, and otherwise it
+generates \(m\) signs from an independent suffix via
+Theorem~\ref{th:phase} and applies either the identity or the signed
+hash specified by the prefix. The decision tree, Gaussian comparisons,
+matrix decomposition, and Fourier expansion (including its factorially
+large modulus) live strictly in the analysis; the evaluator never
+enumerates the \(2^k\) label patterns or reads a real coefficient.
 
 \section{Random bits for the construction}\label{sec:seed}
+The binary-field operations in this section supply all three
+pseudorandom primitives used later: the small-bias shift~\eqref{eq:mix}
+that decouples correlated child seeds, the pairwise uniform bucket
+labels \(H_i\), and the \(4d\)-wise uniform row signs \(\sigma_i\).
+Readers willing to accept those three explicit primitives may skip
+directly to Section~\ref{sec:spectral}.
+
 Let \(w(v)\) be the least power of two at least \(\max(1,v)\).
 We specify a binary field of dimension \(r\) for each \(r\) that is a
 power of two. The first coordinate is the low bit of an integer
@@ -416,8 +441,10 @@ For integer \(b\ge1\), take \(\gamma=2^{-2b}\) and
 \(4\eta(1+\gamma^{-3})^4\le2^{6-16b}\le2^{-4b}\), so
 \eqref{eq:decouple} is at most \(5\cdot2^{-b}\).
 The independence of the two fresh draws conditional on both seeds
-will be important. Section~\ref{sec:shared} gives an example in
-which even uniform conditional marginals alone give error one.
+will be important. In the example of Proposition~\ref{prop:shared}
+(Section~\ref{sec:shared}), a common mask cancels in the XOR and
+reveals the chosen shift, yielding error one even with uniform
+conditional marginals.
 
 
 \section{Recursive generation of polynomial phases}\label{sec:phase}
@@ -592,7 +619,13 @@ bounds its square root by
 Induction from the constant case proves \eqref{eq:fourth}.
 \end{proof}
 
-Choose the following parameters throughout the reduction,
+The reduction balances three scales. The width \(\delta\) must make
+the Gaussian boundary unlikely. Smoothing at this width costs us powers
+of \(1/\delta\), so we ask for a much smaller influence cutoff
+\(\tau\). A smaller cutoff lengthens the decision tree. We finally
+choose enough buckets \(M\) that the queried positions rarely collide
+and undoing their assignments has little effect on the remaining scores.
+Accordingly, choose the following parameters throughout the reduction,
 \begin{equation}\label{eq:parameters}
  \begin{gathered}
  A_0=64(d+1)^2,\qquad \beta=2^{-4d-6},\qquad L=4A_0/\beta,\\
@@ -1382,10 +1415,9 @@ example concerns a particular shift law. It leaves open the
 behavior of a shared mask for the field shift of Section~\ref{sec:seed}.
 
 \section{Finite checks}\label{sec:checks}
-The accompanying Python program implements both evaluators and
-checks finite examples with integers and rational numbers. The
-universal bounds are proved above. Two examples illustrate where
-the computations test an estimate and where they test an identity.
+The accompanying Python program \texttt{verify.py} implements both
+evaluators and checks exact finite examples with integers and rational
+numbers; the universal bounds are proved above.
 
 \paragraph{Changing the input measures.}
 For the \(8\)-by-\(8\) phase matrix in the program, the operator
@@ -1423,7 +1455,14 @@ signs from \(120{,}448\) bits. The accompanying README gives a
 reproducible seed and output digest for this example.
 
 \pdfbookmark[1]{Formalization}{formalization}\section*{Formalization}
-The companion archive proves the eleven numbered results in Lean~4.
+All eleven numbered results of the elementary construction
+(Theorems~\ref{th:joint}--\ref{th:phase}, Lemmas~\ref{lem:residual},
+\ref{lem:fourier}, \ref{lem:fourth}, \ref{lem:window}, \ref{lem:tree},
+and~\ref{lem:smooth}, Corollary~\ref{cor:mix}, and
+Propositions~\ref{prop:hash} and~\ref{prop:shared}) are formally proved
+in Lean~4 in the companion archive accompanying the public repository
+(\url{https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs})
+and archival series (\doi{10.5281/zenodo.25692290}).
 These concern the original parameter choices in
 \eqref{eq:rec} and \eqref{eq:exact}. For each fixed degree \(d\), the
 polynomial \texttt{clockPoly d}
@@ -1432,9 +1471,8 @@ on every seed. Its argument is \(n+k+a\) in Theorem~\ref{th:joint}
 and \(m+p\) in Theorem~\ref{th:phase}. The cost is the sum of plan construction and one invocation
 on indexed seed bits. It includes the field products, all four
 child calls at a split, storage of their outputs and each row of
-the signed projection. The bounds on these charges use an explicit
-polynomial allowance per word operation. Compiler
-transformations and hardware instruction counts lie outside this model.
+the signed projection, using an explicit polynomial allowance per word
+operation in this abstract model rather than hardware instruction counts.
 
 For Lemma~\ref{lem:residual} the formal proof constructs the
 separated part by finite operator iteration. In
