@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publisher": "Zenodo",
   "publication_date": "2026-12-27",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "language": "eng",
   "creators": [
     {
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "For every fixed degree d ≥ 1, one explicit generator on the Boolean cube preserves the joint distribution of any k real polynomial thresholds to total variation error ε. The seed has length O_d(log(n+1) + k log^(d+1)(2k/ε)), capped at n bits. The guarantee covers all Boolean functions of the labels, including intersections, with arbitrary real coefficients and ties.\n\nThe joint result extends the additive logarithmic dimension cost from one threshold to an entire tuple. A common signed hash reduces dimension. A decision tree tracks the influence of each gate under restrictions, and an overwrite argument restores the original hash distribution before a multivariate Gaussian comparison. An exact cyclic Fourier expansion then handles the joint events.\n\nA separate generator approximates the expectation of every real polynomial phase exp(iP) of degree at most d using O_d(log^d(n+1) log(2n/ε)) bits. The proof transfers a fourth moment under independent lower-degree masks. A shared-mask example shows why control of the conditional marginals alone is insufficient.\n\nThe companion archive PTF-lean4-e2e-v201.tar.gz contains Lean 4 proofs of all eleven numbered results and uniform polynomial work bounds for both generators at each fixed degree in the charged evaluator model.",
+  "description": "For every fixed degree d ≥ 1, an explicit generator on the n-dimensional sign cube preserves the joint label law of any k real polynomial thresholds of degree at most d to total variation error ε. The seed length is O_d(log(n+1) + k log^(d+1)(2k/ε)), capped at n. The tests can share variables and may vanish on large sets. Evaluation takes polynomial time in n+k+log(1/ε) given just the parameters and the seed.\n\nA single signed hash reduces the dimension for all gates. A common decision tree tracks queries made by each gate. Undoing changes to the queried buckets allows a comparison under the original hash law. An exact Fourier expansion then reduces events to real polynomial phases. For phases on m signs the elementary construction uses O_d(log^d(m+1) log(2m/ε)) bits.\n\nUsing the Fourier-shape generator of Gopalan, Kane and Meka for the linear case gives an alternative joint seed bound O_d(log(n+1) + k u^d log²(2+ku)) with u = log(2k/ε). A bound on the entire retained singular subspace lowers the precision needed for the two independent masks. For both problems we determine the optimal order of seed length with arbitrary output tables. Matching tail estimates determine the order of the discrepancy for the specific shared-mask score.",
   "keywords": [
     "pseudorandom generators",
     "polynomial threshold functions",
