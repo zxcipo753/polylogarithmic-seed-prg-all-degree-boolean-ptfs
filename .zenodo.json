@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publisher": "Zenodo",
   "publication_date": "2026-12-27",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "language": "eng",
   "creators": [
     {
@@ -37,7 +37,7 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "10.5281/zenodo.25801627",
+      "identifier": "10.5281/zenodo.25816527",
       "scheme": "doi",
       "relation": "isNewVersionOf",
       "resource_type": "publication-preprint"

@@ -5,11 +5,11 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) · [Reference evaluators](verify.py) · [Citation](CITATION.cff)
 
-[All published versions](https://doi.org/10.5281/zenodo.25692290) · [Previous manuscript (v2.0.3)](https://doi.org/10.5281/zenodo.25801627) · [GitHub releases](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases)
+[All published versions](https://doi.org/10.5281/zenodo.25692290) · [Previous manuscript (v2.0.4)](https://doi.org/10.5281/zenodo.25816527) · [GitHub releases](https://github.com/zxcipo753/polylogarithmic-seed-prg-all-degree-boolean-ptfs/releases)
 
-The v2.0.4 companion archive `PTF-lean4-e2e-v204.tar.gz` pairs the eleven numbered results with their Lean 4 statements. The mathematical text and references are unchanged from v2.0.3. The archive describes the cost of planning and running each generator and includes an offline check of the source and proof records.
+The v2.0.5 companion archive `PTF-lean4-e2e-v205.tar.gz` pairs the eleven numbered results with their Lean 4 statements. The eleven numbered statements and references are byte-identical to v2.0.4, while v2.0.5 refines exposition and synchronizes source line ranges and manuscript checksums. The archive describes the cost of planning and running each generator and includes an offline check of the source and proof records.
 
-Archive SHA-256 is `d90195bd73e83a830d6e8e7423397663db7b680eb9cfb815c44f10f5861d4849`.
+Archive SHA-256 is `27c13128c75bd89c32d4199922e4b9e7d41025158d97a470754b09dab358cf23`.
 
 ## What the generators preserve
 
@@ -137,8 +137,8 @@ The proof of Lemma 3 uses finite operator iteration. The proof of Lemma 10 switc
 Check the archive digest above before extraction. Run these commands in a directory containing the archive and this manuscript's source, with no existing PTF directory.
 
 ~~~sh
-shasum -a 256 PTF-lean4-e2e-v204.tar.gz
-tar -xzf PTF-lean4-e2e-v204.tar.gz
+shasum -a 256 PTF-lean4-e2e-v205.tar.gz
+tar -xzf PTF-lean4-e2e-v205.tar.gz
 (
   cd PTF
   shasum -a 256 -c SHA256SUMS
@@ -146,7 +146,7 @@ tar -xzf PTF-lean4-e2e-v204.tar.gz
 )
 ~~~
 
-Inside the archive, `SCOPE.md` maps each result to its proof, and `COST.md` describes the operation counts. The report checks the two archived kernel runs and the exported declarations. It accepts the exact v2.0.3 and v2.0.4 TeX files. Without an argument it looks for `../upstream/main.tex` and otherwise checks the bundle alone. This offline check does not rerun a proof kernel.
+Inside the archive, `SCOPE.md` maps each result to its proof, and `COST.md` describes the operation counts. The report checks the two archived kernel runs and the exported declarations. It accepts the exact v2.0.3, v2.0.4, and v2.0.5 TeX files. Without an argument it looks for `../upstream/main.tex` and otherwise checks the bundle alone. This offline check does not rerun a proof kernel.
 
 ## Building the manuscript
 
